@@ -1,0 +1,19 @@
+# =============================================================================
+# RG Boosting — Database Access Setup (local development)
+# =============================================================================
+# Run this ONCE as a MySQL administrator AFTER `schema.sql`, or use it as a
+# reference to create your own least-privilege application user.
+#
+# IMPORTANT: Replace the password below with your own strong password and
+# keep it in `.env` (never in `public/`). The application user intentionally
+# has only SELECT, INSERT, UPDATE, DELETE on the `rgboosting` database.
+# =============================================================================
+
+-- Local development application user (adjust password before production).
+CREATE USER IF NOT EXISTS 'rgboosting_app'@'localhost' IDENTIFIED BY 'change_this_to_a_strong_password';
+CREATE USER IF NOT EXISTS 'rgboosting_app'@'127.0.0.1' IDENTIFIED BY 'change_this_to_a_strong_password';
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON `rgboosting`.* TO 'rgboosting_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON `rgboosting`.* TO 'rgboosting_app'@'127.0.0.1';
+
+FLUSH PRIVILEGES;

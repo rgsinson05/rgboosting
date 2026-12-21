@@ -1,0 +1,33 @@
+# =============================================================================
+# RG Boosting — Apache protection for the public document root
+# =============================================================================
+
+Options -Indexes
+DirectoryIndex index.php index.html
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Harden the auth API responses.
+  <FilesMatch "\.php$">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+</IfModule>
+
+# Never serve SQL dumps or environment files from the public directory.
+<FilesMatch "\.(env|sql|log|ini|bak)$">
+  Require all denied
+</FilesMatch>
+
+# Block direct access to PHP include libraries placed under public/api/_*.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^api/_ - [F,L]
+</IfModule>

@@ -1,0 +1,11 @@
+# =============================================================================
+# RG Boosting — ignored local files
+# =============================================================================
+# Never commit real credentials, environment files, logs or backups.
+.env
+.env.*
+!.env.example
+logs/
+*.log
+*.sqlite
+*.bak
