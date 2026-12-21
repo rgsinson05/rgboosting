@@ -119,7 +119,6 @@
       return this.request("login.php", {
         identifier: payload.identifier,
         password: payload.password,
-        remember: Boolean(payload.remember),
       });
     },
 
@@ -319,7 +318,6 @@
     const form = document.getElementById("login-form");
     const identifierInput = document.getElementById("login-identifier");
     const passwordInput = document.getElementById("login-password");
-    const rememberInput = document.getElementById("login-remember");
     const submitBtn = document.getElementById("login-submit-btn");
     const banner = document.getElementById("login-banner");
     const idError = document.getElementById("login-identifier-error");
@@ -383,7 +381,6 @@
         const result = await AuthService.login({
           identifier: identifierInput.value.trim(),
           password: passwordInput.value,
-          remember: rememberInput ? rememberInput.checked : false,
         });
 
         // Clear password field after the request as good security hygiene
@@ -602,38 +599,6 @@
     termsInput.addEventListener("change", () => {
       checkTerms();
     });
-
-    // Reset strength meter helper
-    function resetSignupVisuals() {
-      form.reset();
-      updateUsernameCounter();
-      updatePasswordStrengthUI();
-      [usernameInput, emailInput, passwordInput, confirmInput, termsInput].forEach((el) => {
-        V.setFieldState(el, null, "idle");
-      });
-      [usernameError, emailError, passwordError, confirmError, termsError].forEach((el) => {
-        if (el) {
-          el.textContent = "";
-          el.hidden = true;
-        }
-      });
-      if (confirmFeedback) {
-        confirmFeedback.textContent = "";
-        confirmFeedback.hidden = true;
-      }
-      // Reset password inputs back to masked
-      [passwordInput, confirmInput].forEach((input) => {
-        input.type = "password";
-        const toggle = document.querySelector(`[data-toggle-password="${input.id}"]`);
-        if (toggle) {
-          toggle.setAttribute("aria-pressed", "false");
-          toggle.setAttribute(
-            "aria-label",
-            input.id === "signup-confirm-password" ? "Show confirm password" : "Show password"
-          );
-        }
-      });
-    }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();

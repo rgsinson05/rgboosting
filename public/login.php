@@ -20,7 +20,6 @@ $requestedView = isset($_GET['view']) && is_string($_GET['view'])
     ? strtolower(trim($_GET['view']))
     : 'login';
 $view = array_key_exists($requestedView, $allowedViews) ? $requestedView : 'login';
-$viewTitles = array_column($allowedViews, 'title');
 
 $activeLogin = $view === 'login';
 $activeSignup = $view === 'signup';
@@ -54,7 +53,7 @@ $activeForgot = $view === 'forgot';
   <meta name="csrf-token" content="<?= rg_e($ctx['csrfToken']) ?>" />
   <meta name="rg-api-base" content="/api/auth" />
   <meta name="rg-initial-view" content="<?= rg_e($view) ?>" />
-  <script>
+  <script nonce="<?= rg_e(rg_csp_nonce()) ?>">
     window.RG_AUTH_CONFIG = Object.freeze({
       csrfToken: <?= json_encode($ctx['csrfToken'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
       apiBase: "/api/auth",
@@ -328,26 +327,6 @@ $activeForgot = $view === 'forgot';
                 </button>
               </div>
               <p class="field-error" id="login-password-error" role="alert" hidden></p>
-            </div>
-
-            <!-- Remember Me (UI Preference Only) -->
-            <div class="form-row-options">
-              <label class="checkbox-label" for="login-remember">
-                <input
-                  type="checkbox"
-                  id="login-remember"
-                  name="remember"
-                  class="checkbox-input"
-                />
-                <span class="checkbox-box" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </span>
-                <span class="checkbox-text">
-                  Remember me <span class="ui-pref-tag">(UI preference)</span>
-                </span>
-              </label>
             </div>
 
             <!-- Submit -->

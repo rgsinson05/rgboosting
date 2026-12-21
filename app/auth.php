@@ -4,9 +4,42 @@ declare(strict_types=1);
 
 /**
  * RG Boosting — authentication domain logic.
+ *
+ * Password hashing uses Argon2id (no 72-byte truncation limit) when available,
+ * with transparent verification and upgrade of legacy bcrypt ($2y$) hashes
+ * via password_needs_rehash() on successful login.
  */
 
-const RG_PASSWORD_HASH_OPTIONS = ['cost' => 12];
+function rg_password_algo(): string|int
+{
+    return defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_DEFAULT;
+}
+
+/**
+ * @return array<string, int>
+ */
+function rg_password_options(): array
+{
+    if (defined('PASSWORD_ARGON2ID') && rg_password_algo() === PASSWORD_ARGON2ID) {
+        return [
+            'memory_cost' => 32768, // 32 MiB (above OWASP 19 MiB minimum)
+            'time_cost' => 2,
+            'threads' => 1,
+        ];
+    }
+    return ['cost' => 12];
+}
+
+/**
+ * Dummy hash matching the active algorithm to equalize unknown-user timing.
+ */
+function rg_password_dummy_hash(): string
+{
+    if (defined('PASSWORD_ARGON2ID') && rg_password_algo() === PASSWORD_ARGON2ID) {
+        return '$argon2id$v=19$m=32768,t=2,p=1$U0Jhc2RvM1lPMWRPeXFzQQ$k15pLbEyn5jHZW87SdaF2T2/FXxlmVhUlF7yrhRZ8rg';
+    }
+    return '$2y$12$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG';
+}
 
 /**
  * Find a user by username or email (case-insensitive via table collation).
@@ -58,14 +91,14 @@ function rg_auth_email_exists(PDO $pdo, string $email): bool
  */
 function rg_auth_create_user(PDO $pdo, string $username, string $email, string $password): int
 {
-    $hash = password_hash($password, PASSWORD_DEFAULT, RG_PASSWORD_HASH_OPTIONS);
+    $hash = password_hash($password, rg_password_algo(), rg_password_options());
     if (!is_string($hash) || $hash === '') {
         throw new RuntimeException('Password hashing failed.');
     }
 
     $stmt = $pdo->prepare(
-        'INSERT INTO users (username, email, password_hash, role, status)
-         VALUES (:username, :email, :password_hash, :role, :status)'
+        'INSERT INTO users (username, email, password_hash, role, status, created_at, updated_at)
+         VALUES (:username, :email, :password_hash, :role, :status, UTC_TIMESTAMP(), UTC_TIMESTAMP())'
     );
     $stmt->execute([
         ':username' => $username,
@@ -80,7 +113,7 @@ function rg_auth_create_user(PDO $pdo, string $username, string $email, string $
 
 /**
  * Verify a password against a stored hash and transparently upgrade the hash
- * if PHP's current default parameters have changed.
+ * (e.g. legacy bcrypt $2y$ -> Argon2id) when password_needs_rehash() is true.
  */
 function rg_auth_verify_password(PDO $pdo, array $user, string $password): bool
 {
@@ -88,10 +121,12 @@ function rg_auth_verify_password(PDO $pdo, array $user, string $password): bool
     if ($hash === '' || !password_verify($password, $hash)) {
         return false;
     }
-    if (password_needs_rehash($hash, PASSWORD_DEFAULT, RG_PASSWORD_HASH_OPTIONS)) {
-        $newHash = password_hash($password, PASSWORD_DEFAULT, RG_PASSWORD_HASH_OPTIONS);
+    $algo = rg_password_algo();
+    $options = rg_password_options();
+    if (password_needs_rehash($hash, $algo, $options)) {
+        $newHash = password_hash($password, $algo, $options);
         if (is_string($newHash) && $newHash !== '') {
-            $stmt = $pdo->prepare('UPDATE users SET password_hash = :hash WHERE id = :id');
+            $stmt = $pdo->prepare('UPDATE users SET password_hash = :hash, updated_at = UTC_TIMESTAMP() WHERE id = :id');
             $stmt->execute([':hash' => $newHash, ':id' => (int) $user['id']]);
         }
     }
@@ -137,7 +172,8 @@ function rg_auth_current_user(): ?array
     }
 
     if ($user === null || $user['status'] !== 'active') {
-        rg_logout();
+        // Clear identity and rotate ID in place without a destroy/restart cycle.
+        rg_session_invalidate_identity();
         return null;
     }
 
@@ -153,17 +189,17 @@ function rg_auth_create_password_reset_token(PDO $pdo, int $userId, int $ttlSeco
 {
     $rawToken = bin2hex(random_bytes(32));
     $tokenHash = hash('sha256', $rawToken);
-    $expiresAt = date('Y-m-d H:i:s', time() + $ttlSeconds);
+    $expiresAt = gmdate('Y-m-d H:i:s', time() + $ttlSeconds);
 
     // Invalidate any previous unused tokens for this user.
     $invalidate = $pdo->prepare(
-        'UPDATE password_reset_tokens SET used_at = NOW() WHERE user_id = :user_id AND used_at IS NULL'
+        'UPDATE password_reset_tokens SET used_at = UTC_TIMESTAMP() WHERE user_id = :user_id AND used_at IS NULL'
     );
     $invalidate->execute([':user_id' => $userId]);
 
     $stmt = $pdo->prepare(
-        'INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
-         VALUES (:user_id, :token_hash, :expires_at)'
+        'INSERT INTO password_reset_tokens (user_id, token_hash, expires_at, created_at)
+         VALUES (:user_id, :token_hash, :expires_at, UTC_TIMESTAMP())'
     );
     $stmt->execute([
         ':user_id' => $userId,
@@ -182,7 +218,7 @@ function rg_auth_validate_password_reset_token(PDO $pdo, string $rawToken): ?int
     $tokenHash = hash('sha256', $rawToken);
     $stmt = $pdo->prepare(
         'SELECT user_id FROM password_reset_tokens
-         WHERE token_hash = :token_hash AND used_at IS NULL AND expires_at > NOW()
+         WHERE token_hash = :token_hash AND used_at IS NULL AND expires_at > UTC_TIMESTAMP()
          LIMIT 1'
     );
     $stmt->execute([':token_hash' => $tokenHash]);

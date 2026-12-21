@@ -1098,14 +1098,6 @@ ol {
 /* --------------------------------------------------------------------------
    10. CHECKBOXES & LINKS
    -------------------------------------------------------------------------- */
-.form-row-options {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
 .checkbox-label {
   position: relative;
   display: inline-flex;
@@ -1175,11 +1167,6 @@ ol {
   line-height: 1.5;
 }
 
-.ui-pref-tag {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-}
-
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -1198,6 +1185,8 @@ ol {
 .text-link-sm {
   font-size: 0.81rem;
   font-weight: 500;
+  min-height: 36px;
+  padding-inline: 0.25rem;
 }
 
 .inline-doc-link {
@@ -1508,8 +1497,8 @@ ol {
 }
 
 .modal-close-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   display: inline-flex;
   align-items: center;
@@ -1728,8 +1717,8 @@ ol {
 }
 
 .toast-close {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border-radius: 8px;
   display: inline-flex;
   align-items: center;

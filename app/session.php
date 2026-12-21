@@ -6,14 +6,31 @@ declare(strict_types=1);
  * RG Boosting — secure PHP session management.
  */
 
+function rg_session_name(): string
+{
+    $name = trim((string) rg_env('SESSION_NAME', 'rgboosting_session'));
+    return $name !== '' ? $name : 'rgboosting_session';
+}
+
+/**
+ * Check whether the incoming request already carries a session cookie.
+ * Used to avoid creating unnecessary sessions for anonymous public visitors.
+ */
+function rg_has_session_cookie(): bool
+{
+    $name = rg_session_name();
+    return isset($_COOKIE[$name]) && is_string($_COOKIE[$name]) && $_COOKIE[$name] !== '';
+}
+
 function rg_session_start(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
         return;
     }
 
-    $https = rg_is_https();
-    $secureCookie = rg_env_bool('SESSION_COOKIE_SECURE', false) || $https;
+    $secureCookie = rg_cookie_is_secure();
+    $absoluteTimeout = rg_env_int('SESSION_ABSOLUTE_TIMEOUT', 43200);
+    $gcMaxLifetime = max(43200, $absoluteTimeout);
 
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
@@ -22,9 +39,9 @@ function rg_session_start(): void
     ini_set('session.cookie_secure', $secureCookie ? '1' : '0');
     ini_set('session.use_trans_sid', '0');
     ini_set('session.cache_limiter', 'nocache');
-    ini_set('session.gc_maxlifetime', '43200');
+    ini_set('session.gc_maxlifetime', (string) $gcMaxLifetime);
 
-    session_name(rg_env('SESSION_NAME', 'rgboosting_session'));
+    session_name(rg_session_name());
 
     session_set_cookie_params([
         'lifetime' => 0,
@@ -62,10 +79,28 @@ function rg_session_guard_against_fixation_and_idle(): void
     $absoluteExpired = $absoluteTimeout > 0 && ($now - (int) $_SESSION['_created_at']) > $absoluteTimeout;
 
     if ($idleExpired || $absoluteExpired) {
-        rg_destroy_session_data();
+        // Rotate and clear in place instead of destroying and restarting in the same request.
+        rg_session_invalidate_identity();
         return;
     }
 
+    $_SESSION['_last_activity'] = $now;
+}
+
+/**
+ * Clear session identity and rotate the session ID without a destroy/restart cycle.
+ * Keeps the session usable for fresh CSRF tokens on login/redirect flows.
+ */
+function rg_session_invalidate_identity(): void
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        return;
+    }
+
+    $now = time();
+    $_SESSION = [];
+    session_regenerate_id(true);
+    $_SESSION['_created_at'] = $now;
     $_SESSION['_last_activity'] = $now;
 }
 
@@ -93,26 +128,32 @@ function rg_current_user_id(): ?int
 }
 
 /**
- * Destroy only the authenticated identity and rotate the session ID.
+ * Fully destroy the session and expire its cookie (used on explicit logout).
  */
 function rg_logout(): void
 {
     if (session_status() !== PHP_SESSION_ACTIVE) {
+        if (!rg_has_session_cookie()) {
+            return;
+        }
         rg_session_start();
     }
+
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
         $params = session_get_cookie_params();
         setcookie(session_name(), '', [
             'expires' => time() - 42000,
-            'path' => $params['path'],
-            'domain' => $params['domain'],
+            'path' => $params['path'] ?: '/',
+            'domain' => $params['domain'] ?: '',
             'secure' => (bool) $params['secure'],
-            'httponly' => (bool) $params['httponly'],
+            'httponly' => true,
             'samesite' => $params['samesite'] ?: 'Lax',
         ]);
     }
-    session_destroy();
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_destroy();
+    }
 }
 
 /**

@@ -52,16 +52,24 @@ if (!$termsCheck['valid']) {
 }
 
 if ($errors !== []) {
+    try {
+        $pdo = Database::connection();
+        rg_rate_limit_guard_consume($pdo, 'register', '', 'Too many registration attempts. Please try again later.');
+    } catch (Throwable) {
+        // Still return validation error if DB is unavailable.
+    }
     rg_json_error(422, 'Please review and complete all required fields.', $errors, 'validation_failed');
 }
 
 $username = $usernameCheck['value'];
 $email = $emailCheck['value'];
 
-rg_rate_limit_guard('register', $username . '|' . $email, 10, 3600, 'Too many registration attempts. Please try again later.');
-
 try {
     $pdo = Database::connection();
+
+    // Count every registration attempt (including duplicates and successes) exactly once
+    // across both IP-only and email+IP buckets under an advisory lock.
+    rg_rate_limit_guard_consume($pdo, 'register', $email, 'Too many registration attempts. Please try again later.');
 
     // Pre-check for clear field-level duplicate messages.
     $fieldErrors = [];
@@ -72,7 +80,6 @@ try {
         $fieldErrors['email'] = 'An account with this email address already exists. Try logging in instead.';
     }
     if ($fieldErrors !== []) {
-        rg_rate_limit_hit('register', $username . '|' . $email);
         rg_json_error(409, 'An account with those details already exists.', $fieldErrors, 'duplicate_account');
     }
 
@@ -84,7 +91,6 @@ try {
     }
 
     rg_auth_login_session($user);
-    rg_rate_limit_clear('register', $username . '|' . $email);
 
     rg_log('auth', 'User registered', ['user_id' => $userId, 'username' => $username]);
 

@@ -13,11 +13,8 @@ if ($ctx['user'] === null) {
 
 $user = $ctx['user'];
 
-$createdAt = new DateTimeImmutable($user['created_at'] ?? 'now', new DateTimeZone('Asia/Manila'));
-$lastLoginRaw = $user['last_login_at'] ?? null;
-$lastLoginAt = $lastLoginRaw
-    ? (new DateTimeImmutable($lastLoginRaw, new DateTimeZone('Asia/Manila')))->format('M j, Y · g:i A')
-    : 'First session';
+$createdAtFormatted = rg_format_datetime($user['created_at'] ?? null, 'M j, Y', '—');
+$lastLoginAt = rg_format_datetime($user['last_login_at'] ?? null, 'M j, Y · g:i A', 'First session');
 
 $roleLabel = match ($user['role'] ?? 'user') {
     'admin' => 'Administrator',
@@ -135,7 +132,7 @@ $initial = strtoupper(substr((string) $user['username'], 0, 1));
           <dl class="dash-info-list">
             <div class="dash-info-row">
               <dt>Member Since</dt>
-              <dd><?= rg_e($createdAt->format('M j, Y')) ?></dd>
+              <dd><?= rg_e($createdAtFormatted) ?></dd>
             </div>
             <div class="dash-info-row">
               <dt>Last Login</dt>

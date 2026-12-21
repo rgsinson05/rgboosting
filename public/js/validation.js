@@ -8,6 +8,15 @@
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const USERNAME_REGEX = /^[A-Za-z0-9_]{3,20}$/;
+  const PASSWORD_MAX_BYTES = 1024;
+  const utf8Encoder = typeof TextEncoder === "function" ? new TextEncoder() : null;
+
+  function utf8ByteLength(value) {
+    if (utf8Encoder) {
+      return utf8Encoder.encode(value).length;
+    }
+    return unescape(encodeURIComponent(value)).length;
+  }
 
   function validateEmail(rawEmail) {
     const value = String(rawEmail || "").trim();
@@ -72,6 +81,9 @@
     }
     if (value.length < 8) {
       return { valid: false, message: "Password must be at least 8 characters long." };
+    }
+    if (utf8ByteLength(value) > PASSWORD_MAX_BYTES) {
+      return { valid: false, message: `Password must not exceed ${PASSWORD_MAX_BYTES} bytes.` };
     }
     return { valid: true, message: "" };
   }
@@ -164,6 +176,9 @@
     }
     if (!rules.special) {
       return { valid: false, message: "Include at least one special character (e.g. !@#$%)." };
+    }
+    if (utf8ByteLength(value) > PASSWORD_MAX_BYTES) {
+      return { valid: false, message: `Password must not exceed ${PASSWORD_MAX_BYTES} bytes.` };
     }
     return { valid: true, message: "" };
   }

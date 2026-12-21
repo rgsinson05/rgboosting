@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/app/page.php';
 
-$ctx = rg_page_context();
+$ctx = rg_page_context(false);
 $isAuthenticated = $ctx['user'] !== null;
 ?>
 <!DOCTYPE html>
@@ -42,8 +42,8 @@ $isAuthenticated = $ctx['user'] !== null;
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="/css/style.css" />
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <!-- Lucide Icons (self-hosted, ISC license) -->
+  <script src="/assets/vendor/lucide.min.js" defer></script>
   <!-- Main Application Script -->
   <script src="/js/script.js" defer></script>
 </head>

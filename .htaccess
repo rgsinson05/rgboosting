@@ -3,7 +3,8 @@
 # =============================================================================
 # DocumentRoot should point to the `public/` directory. These rules are a
 # defence-in-depth fallback for misconfigured deployments where Apache serves
-# the project root instead. Never expose `app/`, `database/`, `.env`, or logs.
+# the project root instead. Never expose `app/`, `database/`, `.env`, logs,
+# documentation, or legacy static auth files.
 # =============================================================================
 
 Options -Indexes
@@ -11,15 +12,16 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Block sensitive paths regardless of how they are requested.
-  RewriteRule (^|/)\.env(\.|$) - [F,L]
-  RewriteRule (^|/)\.git(/|$) - [F,L]
-  RewriteRule (^|/)app(/|$) - [F,L]
-  RewriteRule (^|/)database(/|$) - [F,L]
-  RewriteRule (^|/)logs(/|$) - [F,L]
-  RewriteRule (^|/)\.kilo(/|$) - [F,L]
-  RewriteRule (^|/)composer\.(json|lock)$ - [F,L]
-  RewriteRule (^|/)(README|AGENTS)\.md$ - [F,L]
+  # Block sensitive paths and legacy directories regardless of how requested.
+  RewriteRule (^|/)\.env(\.|$) - [F,L,NC]
+  RewriteRule (^|/)\.git(/|$) - [F,L,NC]
+  RewriteRule (^|/)app(/|$) - [F,L,NC]
+  RewriteRule (^|/)database(/|$) - [F,L,NC]
+  RewriteRule (^|/)logs(/|$) - [F,L,NC]
+  RewriteRule (^|/)rgboosting-auth(/|$) - [F,L,NC]
+  RewriteRule (^|/)\.kilo(/|$) - [F,L,NC]
+  RewriteRule (^|/)composer\.(json|lock)$ - [F,L,NC]
+  RewriteRule (^|/)(README|SETUP|AGENTS)\.md$ - [F,L,NC]
 </IfModule>
 
 # Fallback for hosts without mod_rewrite.
@@ -28,7 +30,9 @@ Options -Indexes
 </FilesMatch>
 
 <IfModule mod_headers.c>
+  Header always unset X-Powered-By
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 /**
  * RG Boosting — POST /api/auth/login.php
+ *
+ * Remember Me is intentionally disabled until a proper persistent-token
+ * mechanism is implemented. Session lifetime strictly follows server rules.
  */
 
 require_once dirname(__DIR__, 3) . '/app/bootstrap.php';
@@ -20,7 +23,6 @@ rg_require_csrf($body);
 
 $identifierRaw = isset($body['identifier']) && is_string($body['identifier']) ? $body['identifier'] : '';
 $password = isset($body['password']) && is_string($body['password']) ? $body['password'] : '';
-$remember = (bool) ($body['remember'] ?? false);
 
 $errors = [];
 $identifierCheck = rg_validate_identifier($identifierRaw);
@@ -31,56 +33,51 @@ $passwordCheck = rg_validate_login_password($password);
 if (!$passwordCheck['valid']) {
     $errors['password'] = $passwordCheck['message'];
 }
-if ($errors !== []) {
-    rg_json_error(422, 'Please fix the highlighted fields before logging in.', $errors, 'validation_failed');
-}
-
-rg_rate_limit_guard('login', $identifierRaw, 10, 900, 'Too many login attempts. Please wait a few minutes and try again.');
 
 try {
     $pdo = Database::connection();
+
+    if ($errors !== []) {
+        // Count invalid-format submissions against the IP bucket (returns 429 if exceeded).
+        rg_rate_limit_guard_consume($pdo, 'login', '', 'Too many login attempts. Please wait a few minutes and try again.');
+        rg_json_error(422, 'Please fix the highlighted fields before logging in.', $errors, 'validation_failed');
+    }
+
+    // Atomically enforce both IP-only and identifier+IP limits and reserve 1 row per bucket.
+    $reservedIds = rg_rate_limit_guard_consume(
+        $pdo,
+        'login',
+        $identifierCheck['value'],
+        'Too many login attempts. Please wait a few minutes and try again.'
+    );
+
     $user = rg_auth_find_by_identifier($pdo, $identifierCheck['value']);
 
-    // Always perform a password_verify-equivalent operation to reduce timing leaks.
-    $dummyHash = '$2y$12$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG';
+    // Always run a password_verify matching the active algorithm to equalize timing.
     if ($user === null) {
-        password_verify($password, $dummyHash);
-        rg_rate_limit_hit('login', $identifierRaw);
+        password_verify($password, rg_password_dummy_hash());
         rg_json_error(401, 'Invalid username/email or password.', [], 'invalid_credentials');
     }
 
     if (!rg_auth_verify_password($pdo, $user, $password)) {
-        rg_rate_limit_hit('login', $identifierRaw);
         rg_log('auth', 'Failed login attempt', ['user_id' => (int) $user['id']]);
         rg_json_error(401, 'Invalid username/email or password.', [], 'invalid_credentials');
     }
 
     if ($user['status'] !== 'active') {
-        rg_rate_limit_hit('login', $identifierRaw);
         rg_log('auth', 'Login blocked for non-active account', ['user_id' => (int) $user['id'], 'status' => $user['status']]);
         rg_json_error(403, 'This account is not active. Please contact support for assistance.', [], 'account_inactive');
     }
 
-    // Successful authentication.
-    rg_rate_limit_clear('login', $identifierRaw);
+    // Successful authentication: release only this request's reserved rows and clear
+    // the identifier+IP bucket. Prior failed attempts in the IP bucket remain intact.
+    rg_rate_limit_release_ids($pdo, $reservedIds);
+    rg_rate_limit_clear('login', $identifierCheck['value'], 'id');
 
-    $update = $pdo->prepare('UPDATE users SET last_login_at = NOW() WHERE id = :id');
+    $update = $pdo->prepare('UPDATE users SET last_login_at = UTC_TIMESTAMP(), updated_at = UTC_TIMESTAMP() WHERE id = :id');
     $update->execute([':id' => (int) $user['id']]);
 
     rg_auth_login_session($user);
-
-    if ($remember) {
-        // Extend the session cookie lifetime when the user opted in.
-        $params = session_get_cookie_params();
-        setcookie(session_name(), session_id(), [
-            'expires' => time() + 60 * 60 * 24 * 30,
-            'path' => $params['path'],
-            'domain' => $params['domain'],
-            'secure' => (bool) $params['secure'],
-            'httponly' => true,
-            'samesite' => 'Lax',
-        ]);
-    }
 
     rg_log('auth', 'User logged in', ['user_id' => (int) $user['id']]);
 

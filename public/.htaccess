@@ -10,6 +10,7 @@ DirectoryIndex index.php index.html
 </FilesMatch>
 
 <IfModule mod_headers.c>
+  Header always unset X-Powered-By
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -21,8 +22,8 @@ DirectoryIndex index.php index.html
   </FilesMatch>
 </IfModule>
 
-# Never serve SQL dumps or environment files from the public directory.
-<FilesMatch "\.(env|sql|log|ini|bak)$">
+# Never serve SQL dumps, logs, markdown docs, or environment files from public/.
+<FilesMatch "\.(env|sql|log|ini|bak|md)$">
   Require all denied
 </FilesMatch>
 

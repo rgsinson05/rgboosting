@@ -46,7 +46,7 @@ final class Database
 
         try {
             $pdo = new PDO($dsn, (string) $user, (string) ($pass ?? ''), $options);
-            $pdo->exec("SET time_zone = '+08:00'");
+            $pdo->exec("SET time_zone = '+00:00'");
         } catch (PDOException $e) {
             rg_log('database', 'Connection failed', ['host' => $host, 'database' => $name, 'error' => $e->getMessage()]);
             throw new RuntimeException('Database connection unavailable. Verify MySQL is running and .env credentials are correct.', 0, $e);

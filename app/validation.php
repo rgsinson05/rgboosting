@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 const RG_EMAIL_REGEX = '/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u';
 const RG_USERNAME_REGEX = '/^[A-Za-z0-9_]{3,20}$/';
+const RG_PASSWORD_MAX_BYTES = 1024;
 
 function rg_validate_email(string $raw): array
 {
@@ -72,6 +73,9 @@ function rg_validate_login_password(string $raw): array
     if (strlen($raw) < 8) {
         return ['valid' => false, 'message' => 'Password must be at least 8 characters long.'];
     }
+    if (strlen($raw) > RG_PASSWORD_MAX_BYTES) {
+        return ['valid' => false, 'message' => sprintf('Password must not exceed %d bytes.', RG_PASSWORD_MAX_BYTES)];
+    }
     return ['valid' => true, 'message' => ''];
 }
 
@@ -107,8 +111,12 @@ function rg_validate_signup_password(string $raw): array
     if (!$rules['special']) {
         return ['valid' => false, 'message' => 'Include at least one special character (e.g. !@#$%).'];
     }
-    if (strlen($raw) > 4096) {
-        return ['valid' => false, 'message' => 'Password is too long.'];
+    if (strlen($raw) > RG_PASSWORD_MAX_BYTES) {
+        return ['valid' => false, 'message' => sprintf('Password must not exceed %d bytes.', RG_PASSWORD_MAX_BYTES)];
+    }
+    // Defensive guard if running in an environment where Argon2id is unavailable.
+    if (!defined('PASSWORD_ARGON2ID') && strlen($raw) > 72) {
+        return ['valid' => false, 'message' => 'Password must not exceed 72 bytes.'];
     }
     return ['valid' => true, 'message' => ''];
 }
