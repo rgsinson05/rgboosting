@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/app/page.php';
+require_once RG_APP . '/views/dashboard/data.php';
 
 $ctx = rg_page_context();
 
@@ -12,21 +13,16 @@ if ($ctx['user'] === null) {
 }
 
 $user = $ctx['user'];
+$csrfToken = $ctx['csrfToken'];
+$dashboard = rg_dashboard_mock_data($user);
+$customer = $dashboard['customer'];
+$balance = $dashboard['balance'];
 
-$createdAtFormatted = rg_format_datetime($user['created_at'] ?? null, 'M j, Y', '—');
-$lastLoginAt = rg_format_datetime($user['last_login_at'] ?? null, 'M j, Y · g:i A', 'First session');
-
-$roleLabel = match ($user['role'] ?? 'user') {
-    'admin' => 'Administrator',
-    default => 'Member',
-};
-$statusLabel = match ($user['status'] ?? 'active') {
-    'active' => 'Active',
-    'suspended' => 'Suspended',
-    'inactive' => 'Inactive',
-    default => 'Active',
-};
-$initial = strtoupper(substr((string) $user['username'], 0, 1));
+$clientPayload = [
+    'orders' => $dashboard['orders'],
+    'notifications' => $dashboard['notifications'],
+    'customerName' => $customer['displayName'],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -34,9 +30,9 @@ $initial = strtoupper(substr((string) $user['username'], 0, 1));
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard | RG Boosting</title>
-  <meta name="description" content="Manage your RG Boosting account." />
+  <meta name="description" content="Client Dashboard Overview for RG Boosting — manage orders and track your boosting activities." />
   <meta name="theme-color" content="#070B14" />
-  <meta name="csrf-token" content="<?= rg_e($ctx['csrfToken']) ?>" />
+  <meta name="csrf-token" content="<?= rg_e($csrfToken) ?>" />
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,130 +42,91 @@ $initial = strtoupper(substr((string) $user['username'], 0, 1));
     rel="stylesheet"
   />
   <link rel="stylesheet" href="/css/dashboard.css" />
-</head>
-<body>
-  <a class="skip-link" href="#dashboard-main">Skip to dashboard</a>
 
+  <script nonce="<?= rg_e(rg_csp_nonce()) ?>">
+    window.RG_DASHBOARD_DATA = <?= json_encode(
+        $clientPayload,
+        JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE
+    ) ?>;
+  </script>
+  <script src="/assets/vendor/lucide.min.js" defer></script>
+  <script src="/js/notifications.js" defer></script>
+  <script src="/js/dashboard.js" defer></script>
+</head>
+<body class="dash-page">
+  <a class="skip-link" href="#dashboard-main">Skip to dashboard content</a>
+
+  <!-- Ambient Dark Background -->
   <div class="dash-bg" aria-hidden="true">
     <div class="dash-grid"></div>
     <div class="dash-orb dash-orb-blue"></div>
     <div class="dash-orb dash-orb-cyan"></div>
   </div>
 
-  <header class="dash-header">
-    <div class="dash-header-inner">
-      <a href="/index.php" class="brand-logo" aria-label="RG Boosting Home">
-        <span class="brand-logo-rg">RG</span>
-        <span class="brand-logo-text">BOOSTING</span>
-      </a>
+  <!-- Toast Notification Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-      <div class="dash-header-actions">
-        <a href="/index.php" class="dash-header-link">View Site</a>
-        <form action="/api/auth/logout.php" method="post" class="dash-logout-form">
-          <input type="hidden" name="csrf_token" value="<?= rg_e($ctx['csrfToken']) ?>" />
-          <button type="submit" class="btn btn-glass">Logout</button>
-        </form>
-      </div>
+  <!-- Application Frame: Floating Glass Sidebar + Main Workspace -->
+  <div class="dash-app" id="dash-app">
+    <?php require RG_APP . '/views/dashboard/sidebar.php'; ?>
+
+    <div class="dash-workspace">
+      <?php require RG_APP . '/views/dashboard/navbar.php'; ?>
+
+      <main id="dashboard-main" class="dash-main">
+        <div class="dash-content">
+          <!-- 1. Welcome Header -->
+          <section class="dash-welcome glass-panel" aria-labelledby="dash-welcome-title">
+            <div class="dash-welcome-copy">
+              <span class="dash-welcome-eyebrow">Overview</span>
+              <h1 class="dash-welcome-title" id="dash-welcome-title">
+                Welcome back, <span class="text-gradient"><?= rg_e($customer['displayName']) ?></span>!
+              </h1>
+              <p class="dash-welcome-subtitle">
+                Manage your orders and track your boosting activities.
+              </p>
+            </div>
+
+            <div class="dash-welcome-actions">
+              <!-- Compact Mobile Balance Chip (visible < 768px) -->
+              <button
+                type="button"
+                class="dash-balance-chip dash-balance-chip-mobile"
+                data-coming-soon="Add Funds page is coming soon."
+                aria-label="Account balance <?= rg_e($balance['formatted']) ?>. Add funds coming soon."
+              >
+                <span class="dash-balance-icon" aria-hidden="true">
+                  <i data-lucide="wallet"></i>
+                </span>
+                <span class="dash-balance-meta">
+                  <span class="dash-balance-label">Balance</span>
+                  <span class="dash-balance-amount"><?= rg_e($balance['formatted']) ?></span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-primary dash-cta-btn"
+                id="create-new-order-btn"
+                data-coming-soon="New Order page is coming soon."
+              >
+                <i data-lucide="plus-circle" aria-hidden="true"></i>
+                <span>Create New Order</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 2. Four Statistics Cards -->
+          <?php require RG_APP . '/views/dashboard/stats-cards.php'; ?>
+
+          <!-- 3. Recent Orders -->
+          <?php require RG_APP . '/views/dashboard/recent-orders.php'; ?>
+        </div>
+      </main>
     </div>
-  </header>
+  </div>
 
-  <main id="dashboard-main" class="dash-main">
-    <div class="dash-shell">
-      <section class="dash-hero glass-panel" aria-labelledby="dash-welcome">
-        <div class="dash-avatar" aria-hidden="true"><?= rg_e($initial) ?></div>
-        <div class="dash-hero-copy">
-          <span class="dash-eyebrow">Account Overview</span>
-          <h1 class="dash-title" id="dash-welcome">
-            Welcome back, <span class="text-gradient"><?= rg_e((string) $user['username']) ?></span>
-          </h1>
-          <p class="dash-subtitle">
-            You are securely signed in to your RG Boosting account.
-          </p>
-        </div>
-        <span class="dash-status-pill" data-status="<?= rg_e((string) $user['status']) ?>">
-          <span class="dash-status-dot" aria-hidden="true"></span>
-          <?= rg_e($statusLabel) ?>
-        </span>
-      </section>
-
-      <section class="dash-grid-layout" aria-label="Account information">
-        <article class="dash-card glass-panel">
-          <div class="dash-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="5"></circle>
-              <path d="M20 21a8 8 0 0 0-16 0"></path>
-            </svg>
-          </div>
-          <h2 class="dash-card-title">Profile</h2>
-          <dl class="dash-info-list">
-            <div class="dash-info-row">
-              <dt>Username</dt>
-              <dd><?= rg_e((string) $user['username']) ?></dd>
-            </div>
-            <div class="dash-info-row">
-              <dt>Email Address</dt>
-              <dd><?= rg_e((string) $user['email']) ?></dd>
-            </div>
-            <div class="dash-info-row">
-              <dt>Role</dt>
-              <dd><?= rg_e($roleLabel) ?></dd>
-            </div>
-            <div class="dash-info-row">
-              <dt>Account Status</dt>
-              <dd><?= rg_e($statusLabel) ?></dd>
-            </div>
-          </dl>
-        </article>
-
-        <article class="dash-card glass-panel">
-          <div class="dash-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-          </div>
-          <h2 class="dash-card-title">Account Activity</h2>
-          <dl class="dash-info-list">
-            <div class="dash-info-row">
-              <dt>Member Since</dt>
-              <dd><?= rg_e($createdAtFormatted) ?></dd>
-            </div>
-            <div class="dash-info-row">
-              <dt>Last Login</dt>
-              <dd><?= rg_e($lastLoginAt) ?></dd>
-            </div>
-            <div class="dash-info-row">
-              <dt>User ID</dt>
-              <dd><code>#<?= rg_e((string) $user['id']) ?></code></dd>
-            </div>
-            <div class="dash-info-row">
-              <dt>Session Security</dt>
-              <dd>HttpOnly · SameSite=Lax</dd>
-            </div>
-          </dl>
-        </article>
-      </section>
-
-      <section class="dash-coming glass-panel" aria-labelledby="dash-next-title">
-        <div>
-          <span class="dash-eyebrow">Coming Next</span>
-          <h2 class="dash-coming-title" id="dash-next-title">Wallet, Orders &amp; Services</h2>
-          <p class="dash-coming-text">
-            The complete SMM dashboard &mdash; GCash wallet funding, service catalog, and order
-            management &mdash; will be added in upcoming development tasks.
-          </p>
-        </div>
-        <div class="dash-coming-tags" aria-label="Planned features">
-          <span class="dash-tag">Wallet</span>
-          <span class="dash-tag">Orders</span>
-          <span class="dash-tag">Services</span>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="dash-footer">
-    <p>&copy; 2026 RG Boosting. All rights reserved.</p>
-  </footer>
+  <?php require RG_APP . '/views/dashboard/order-modal.php'; ?>
+  <?php require RG_APP . '/views/dashboard/mobile-nav.php'; ?>
 </body>
 </html>
