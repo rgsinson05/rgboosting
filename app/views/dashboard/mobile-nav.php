@@ -10,11 +10,11 @@ declare(strict_types=1);
 $activeNavKey = isset($activeNavKey) && is_string($activeNavKey) ? $activeNavKey : 'dashboard';
 
 $mobileNavItems = [
-    ['key' => 'dashboard', 'label' => 'Home', 'icon' => 'home', 'active' => true, 'comingSoon' => null, 'sheet' => null],
-    ['key' => 'new-order', 'label' => 'New Order', 'icon' => 'plus-circle', 'active' => false, 'comingSoon' => 'New Order page is coming soon.', 'sheet' => null],
-    ['key' => 'orders', 'label' => 'Orders', 'icon' => 'shopping-bag', 'active' => false, 'comingSoon' => 'Orders page is coming soon.', 'sheet' => null],
-    ['key' => 'funds', 'label' => 'Funds', 'icon' => 'wallet', 'active' => false, 'comingSoon' => null, 'sheet' => 'funds-sheet'],
-    ['key' => 'more', 'label' => 'More', 'icon' => 'more-horizontal', 'active' => false, 'comingSoon' => null, 'sheet' => 'more-sheet'],
+    ['key' => 'dashboard', 'label' => 'Home', 'icon' => 'home', 'href' => '/dashboard.php', 'comingSoon' => null, 'sheet' => null],
+    ['key' => 'new-order', 'label' => 'New Order', 'icon' => 'plus-circle', 'href' => '/new-order.php', 'comingSoon' => null, 'sheet' => null],
+    ['key' => 'orders', 'label' => 'Orders', 'icon' => 'shopping-bag', 'href' => '/orders.php', 'comingSoon' => null, 'sheet' => null],
+    ['key' => 'funds', 'label' => 'Funds', 'icon' => 'wallet', 'href' => null, 'comingSoon' => null, 'sheet' => 'funds-sheet'],
+    ['key' => 'more', 'label' => 'More', 'icon' => 'more-horizontal', 'href' => null, 'comingSoon' => null, 'sheet' => 'more-sheet'],
 ];
 
 $fundsSheetItems = [
@@ -23,14 +23,16 @@ $fundsSheetItems = [
         'label' => 'Add Funds',
         'desc' => 'Top up your wallet balance',
         'icon' => 'wallet',
-        'comingSoon' => 'Add Funds page is coming soon.',
+        'href' => '/add-funds.php',
+        'comingSoon' => null,
     ],
     [
         'key' => 'transactions',
         'label' => 'Transactions',
         'desc' => 'View payment and balance history',
         'icon' => 'receipt',
-        'comingSoon' => 'Transactions ledger is coming soon.',
+        'href' => '/transactions.php',
+        'comingSoon' => null,
     ],
 ];
 
@@ -40,21 +42,24 @@ $moreSheetItems = [
         'label' => 'Services',
         'desc' => 'Browse available boosting services',
         'icon' => 'sparkles',
-        'comingSoon' => 'Services catalog is coming soon.',
+        'href' => '/services.php',
+        'comingSoon' => null,
     ],
     [
         'key' => 'support',
         'label' => 'Support',
         'desc' => 'Get help and view tickets',
         'icon' => 'life-buoy',
-        'comingSoon' => 'Support tickets page is coming soon.',
+        'href' => '/support.php',
+        'comingSoon' => null,
     ],
     [
         'key' => 'settings',
         'label' => 'Settings',
         'desc' => 'Manage account preferences',
         'icon' => 'settings',
-        'comingSoon' => 'Settings page is coming soon.',
+        'href' => '/settings.php',
+        'comingSoon' => null,
     ],
 ];
 
@@ -97,13 +102,12 @@ $mobileBalanceFormatted = isset($balance['formatted']) ? (string) $balance['form
 
   <div class="mobile-sheet-list" role="menu" aria-label="Funds navigation">
     <?php foreach ($fundsSheetItems as $item): ?>
-      <button
-        type="button"
+      <a
+        href="<?= rg_e($item['href']) ?>"
         class="mobile-sheet-item"
         role="menuitem"
         data-nav-key="<?= rg_e($item['key']) ?>"
         data-nav-label="<?= rg_e($item['label']) ?>"
-        data-coming-soon="<?= rg_e($item['comingSoon']) ?>"
       >
         <span class="mobile-sheet-item-icon" aria-hidden="true">
           <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
@@ -113,7 +117,7 @@ $mobileBalanceFormatted = isset($balance['formatted']) ? (string) $balance['form
           <span class="mobile-sheet-item-desc"><?= rg_e($item['desc']) ?></span>
         </span>
         <i data-lucide="chevron-right" class="mobile-sheet-item-chevron" aria-hidden="true"></i>
-      </button>
+      </a>
     <?php endforeach; ?>
   </div>
 </section>
@@ -146,13 +150,12 @@ $mobileBalanceFormatted = isset($balance['formatted']) ? (string) $balance['form
 
   <div class="mobile-sheet-list" role="menu" aria-label="Additional navigation">
     <?php foreach ($moreSheetItems as $item): ?>
-      <button
-        type="button"
+      <a
+        href="<?= rg_e($item['href']) ?>"
         class="mobile-sheet-item"
         role="menuitem"
         data-nav-key="<?= rg_e($item['key']) ?>"
         data-nav-label="<?= rg_e($item['label']) ?>"
-        data-coming-soon="<?= rg_e($item['comingSoon']) ?>"
       >
         <span class="mobile-sheet-item-icon" aria-hidden="true">
           <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
@@ -162,7 +165,7 @@ $mobileBalanceFormatted = isset($balance['formatted']) ? (string) $balance['form
           <span class="mobile-sheet-item-desc"><?= rg_e($item['desc']) ?></span>
         </span>
         <i data-lucide="chevron-right" class="mobile-sheet-item-chevron" aria-hidden="true"></i>
-      </button>
+      </a>
     <?php endforeach; ?>
 
     <div class="mobile-sheet-divider" role="separator"></div>
@@ -184,26 +187,46 @@ $mobileBalanceFormatted = isset($balance['formatted']) ? (string) $balance['form
 
 <nav class="mobile-bottom-nav glass-surface" id="mobile-bottom-nav" aria-label="Mobile Navigation">
   <?php foreach ($mobileNavItems as $item): ?>
-    <button
-      type="button"
-      class="mobile-nav-btn<?= $item['active'] ? ' is-active' : '' ?>"
-      data-nav-key="<?= rg_e($item['key']) ?>"
-      data-nav-label="<?= rg_e($item['label']) ?>"
-      <?php if ($item['comingSoon'] !== null): ?>
-        data-coming-soon="<?= rg_e($item['comingSoon']) ?>"
-      <?php endif; ?>
-      <?php if ($item['sheet'] !== null): ?>
-        data-sheet-toggle="<?= rg_e($item['sheet']) ?>"
-        aria-haspopup="dialog"
-        aria-expanded="false"
-        aria-controls="<?= rg_e($item['sheet']) ?>"
-      <?php endif; ?>
-      <?= $item['active'] ? 'aria-current="page"' : '' ?>
-    >
-      <span class="mobile-nav-icon" aria-hidden="true">
-        <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
-      </span>
-      <span class="mobile-nav-label"><?= rg_e($item['label']) ?></span>
-    </button>
+    <?php
+      $isActive = $item['key'] === $activeNavKey
+          || ($item['key'] === 'funds' && in_array($activeNavKey, ['add-funds', 'transactions'], true))
+          || ($item['key'] === 'more' && in_array($activeNavKey, ['services', 'support', 'settings'], true));
+    ?>
+    <?php if ($item['href'] !== null): ?>
+      <a
+        href="<?= rg_e($item['href']) ?>"
+        class="mobile-nav-btn<?= $isActive ? ' is-active' : '' ?>"
+        data-nav-key="<?= rg_e($item['key']) ?>"
+        data-nav-label="<?= rg_e($item['label']) ?>"
+        <?= $isActive ? 'aria-current="page"' : '' ?>
+      >
+        <span class="mobile-nav-icon" aria-hidden="true">
+          <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
+        </span>
+        <span class="mobile-nav-label"><?= rg_e($item['label']) ?></span>
+      </a>
+    <?php else: ?>
+      <button
+        type="button"
+        class="mobile-nav-btn<?= $isActive ? ' is-active' : '' ?>"
+        data-nav-key="<?= rg_e($item['key']) ?>"
+        data-nav-label="<?= rg_e($item['label']) ?>"
+        <?php if ($item['comingSoon'] !== null): ?>
+          data-coming-soon="<?= rg_e($item['comingSoon']) ?>"
+        <?php endif; ?>
+        <?php if ($item['sheet'] !== null): ?>
+          data-sheet-toggle="<?= rg_e($item['sheet']) ?>"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="<?= rg_e($item['sheet']) ?>"
+        <?php endif; ?>
+        <?= $isActive ? 'aria-current="page"' : '' ?>
+      >
+        <span class="mobile-nav-icon" aria-hidden="true">
+          <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
+        </span>
+        <span class="mobile-nav-label"><?= rg_e($item['label']) ?></span>
+      </button>
+    <?php endif; ?>
   <?php endforeach; ?>
 </nav>

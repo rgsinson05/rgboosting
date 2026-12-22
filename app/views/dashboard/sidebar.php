@@ -12,7 +12,7 @@ $activeNavKey = isset($activeNavKey) && is_string($activeNavKey) ? $activeNavKey
 $sidebarMainItems = [
     ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard', 'href' => '/dashboard.php', 'comingSoon' => null],
     ['key' => 'new-order', 'label' => 'New Order', 'icon' => 'plus-circle', 'href' => null, 'comingSoon' => 'New Order page is coming soon.'],
-    ['key' => 'orders', 'label' => 'Orders', 'icon' => 'shopping-bag', 'href' => null, 'comingSoon' => 'Orders history page is coming soon.'],
+    ['key' => 'orders', 'label' => 'Orders', 'icon' => 'shopping-bag', 'href' => '/orders.php', 'comingSoon' => null],
     ['key' => 'services', 'label' => 'Services', 'icon' => 'sparkles', 'href' => null, 'comingSoon' => 'Services catalog is coming soon.'],
     ['key' => 'add-funds', 'label' => 'Add Funds', 'icon' => 'wallet', 'href' => '/add-funds.php', 'comingSoon' => null],
     ['key' => 'transactions', 'label' => 'Transactions', 'icon' => 'receipt', 'href' => null, 'comingSoon' => 'Transactions ledger is coming soon.'],
