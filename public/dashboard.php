@@ -89,11 +89,10 @@ $clientPayload = [
 
             <div class="dash-welcome-actions">
               <!-- Compact Mobile Balance Chip (visible < 768px) -->
-              <button
-                type="button"
+              <a
+                href="/add-funds.php"
                 class="dash-balance-chip dash-balance-chip-mobile"
-                data-coming-soon="Add Funds page is coming soon."
-                aria-label="Account balance <?= rg_e($balance['formatted']) ?>. Add funds coming soon."
+                aria-label="Account balance <?= rg_e($balance['formatted']) ?>. Go to Add Funds."
               >
                 <span class="dash-balance-icon" aria-hidden="true">
                   <i data-lucide="wallet"></i>
@@ -102,7 +101,7 @@ $clientPayload = [
                   <span class="dash-balance-label">Balance</span>
                   <span class="dash-balance-amount"><?= rg_e($balance['formatted']) ?></span>
                 </span>
-              </button>
+              </a>
 
               <button
                 type="button"

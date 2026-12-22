@@ -1,0 +1,870 @@
+/* ==========================================================================
+   RG BOOSTING — ADD FUNDS PAGE (Isolated Styles)
+   Reuses global dashboard tokens and glassmorphism primitives from
+   public/css/dashboard.css without duplicating or altering global rules.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PAGE HEADING & LAYOUT SPACING
+   -------------------------------------------------------------------------- */
+.af-content {
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .af-content {
+    gap: 1.4rem;
+  }
+}
+
+.af-page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.15rem 0.1rem 0;
+}
+
+.af-page-title {
+  font-family: var(--dash-font-display);
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--dash-text);
+}
+
+.af-page-subtitle {
+  font-size: 0.92rem;
+  color: var(--dash-text-secondary);
+  max-width: 60ch;
+}
+
+/* --------------------------------------------------------------------------
+   2. TOP SECTION — FULL-WIDTH AVAILABLE BALANCE CARD
+   -------------------------------------------------------------------------- */
+.af-balance-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.35rem 1.25rem;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(53, 216, 255, 0.18) 0%, transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(23, 105, 255, 0.22) 0%, transparent 50%),
+    linear-gradient(170deg, rgba(16, 28, 52, 0.84) 0%, rgba(9, 15, 29, 0.92) 100%);
+  border-color: rgba(53, 216, 255, 0.26);
+  box-shadow: var(--dash-shadow-glow), var(--dash-neu-highlight), var(--dash-neu-depth);
+}
+
+@media (min-width: 768px) {
+  .af-balance-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.75rem 2rem;
+    gap: 1.5rem;
+  }
+}
+
+.af-balance-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .af-balance-main {
+    gap: 1.25rem;
+  }
+}
+
+.af-balance-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(23, 105, 255, 0.34) 0%, rgba(53, 216, 255, 0.22) 100%);
+  border: 1px solid rgba(53, 216, 255, 0.42);
+  color: var(--dash-cyan);
+  box-shadow: 0 0 24px rgba(23, 105, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.af-balance-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+@media (min-width: 768px) {
+  .af-balance-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+  }
+
+  .af-balance-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.af-balance-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.af-balance-label {
+  font-family: var(--dash-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--dash-cyan-soft);
+}
+
+.af-balance-amount {
+  font-family: var(--dash-font-mono);
+  font-size: clamp(1.9rem, 4.4vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--dash-text);
+  text-shadow: 0 0 28px rgba(53, 216, 255, 0.22);
+  word-break: break-word;
+}
+
+.af-balance-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+@media (min-width: 768px) {
+  .af-balance-meta {
+    align-items: flex-end;
+    text-align: right;
+    max-width: 300px;
+  }
+}
+
+.af-currency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 9999px;
+  font-family: var(--dash-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dash-cyan-soft);
+  background: rgba(7, 11, 20, 0.68);
+  border: 1px solid rgba(53, 216, 255, 0.32);
+  box-shadow: var(--dash-neu-inset);
+}
+
+.af-currency-badge svg {
+  width: 14px;
+  height: 14px;
+  color: var(--dash-cyan);
+}
+
+.af-balance-caption {
+  font-size: 0.8rem;
+  color: var(--dash-text-secondary);
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   3. MIDDLE SECTION — TWO-COLUMN GRID (GCash + Instructions)
+   -------------------------------------------------------------------------- */
+.af-middle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+@media (min-width: 1024px) {
+  .af-middle-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 1.35rem;
+    align-items: stretch;
+  }
+}
+
+.af-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .af-card {
+    padding: 1.55rem 1.7rem;
+  }
+}
+
+.af-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.af-card-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.af-provider-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  width: fit-content;
+  padding: 0.24rem 0.65rem;
+  border-radius: 9999px;
+  font-family: var(--dash-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--dash-blue) 0%, #0095FF 100%);
+  box-shadow: 0 4px 14px rgba(23, 105, 255, 0.38);
+}
+
+.af-provider-badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.af-section-kicker {
+  font-family: var(--dash-font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dash-cyan);
+}
+
+.af-card-title {
+  font-family: var(--dash-font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--dash-text);
+}
+
+.af-placeholder-pill,
+.af-step-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-family: var(--dash-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.af-placeholder-pill {
+  color: var(--dash-warning);
+  background: var(--dash-warning-bg);
+  border: 1px solid var(--dash-warning-border);
+}
+
+.af-step-count-badge {
+  color: var(--dash-cyan-soft);
+  background: rgba(23, 105, 255, 0.18);
+  border: 1px solid rgba(53, 216, 255, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   3A. GCASH PAYMENT CARD
+   -------------------------------------------------------------------------- */
+.af-gcash-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .af-gcash-body {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.45rem;
+  }
+}
+
+.af-qr-preview-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.af-qr-trigger {
+  position: relative;
+  display: block;
+  width: 190px;
+  height: 190px;
+  padding: 0.45rem;
+  border-radius: 18px;
+  background: rgba(7, 11, 20, 0.85);
+  border: 1px solid rgba(53, 216, 255, 0.3);
+  box-shadow: var(--dash-neu-inset), 0 12px 30px rgba(2, 6, 18, 0.55);
+  overflow: hidden;
+  transition:
+    transform 220ms var(--dash-ease),
+    border-color 220ms var(--dash-ease),
+    box-shadow 220ms var(--dash-ease);
+}
+
+@media (min-width: 768px) {
+  .af-qr-trigger {
+    width: 182px;
+    height: 182px;
+  }
+}
+
+.af-qr-trigger:hover,
+.af-qr-trigger:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--dash-cyan);
+  box-shadow: var(--dash-neu-inset), 0 16px 36px rgba(2, 6, 18, 0.65), 0 0 24px rgba(53, 216, 255, 0.25);
+}
+
+.af-qr-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+
+.af-qr-overlay {
+  position: absolute;
+  inset: 0.45rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: rgba(5, 8, 17, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 200ms var(--dash-ease);
+}
+
+.af-qr-overlay svg {
+  width: 22px;
+  height: 22px;
+  color: var(--dash-cyan);
+}
+
+.af-qr-trigger:hover .af-qr-overlay,
+.af-qr-trigger:focus-visible .af-qr-overlay {
+  opacity: 1;
+}
+
+.af-qr-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--dash-text-secondary);
+}
+
+.af-qr-hint svg {
+  width: 13px;
+  height: 13px;
+  color: var(--dash-cyan);
+}
+
+.af-gcash-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.af-detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--dash-radius-md);
+  background: rgba(7, 11, 20, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  box-shadow: var(--dash-neu-inset);
+}
+
+.af-detail-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dash-text-muted);
+}
+
+.af-detail-value {
+  font-family: var(--dash-font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--dash-text);
+  word-break: break-word;
+}
+
+.af-detail-mono {
+  font-family: var(--dash-font-mono);
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+  color: var(--dash-cyan-soft);
+}
+
+.af-number-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.af-copy-number-btn {
+  min-height: 38px;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.8rem;
+  border-radius: 10px;
+}
+
+.af-copy-number-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Shared Copy Button Icon State */
+.af-copy-icon-success {
+  display: none;
+}
+
+.is-copied .af-copy-icon-default {
+  display: none;
+}
+
+.is-copied .af-copy-icon-success {
+  display: block;
+}
+
+.af-copy-number-btn.is-copied,
+.af-ref-copy-btn.is-copied {
+  color: var(--dash-success);
+  border-color: var(--dash-success-border);
+  background: var(--dash-success-bg);
+}
+
+.af-qr-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: var(--dash-text-muted);
+}
+
+.af-qr-disclaimer svg {
+  width: 15px;
+  height: 15px;
+  color: var(--dash-cyan);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   3B. PAYMENT INSTRUCTIONS CARD
+   -------------------------------------------------------------------------- */
+.af-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  list-style: none;
+}
+
+.af-step-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--dash-radius-md);
+  background: rgba(7, 11, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--dash-neu-highlight);
+  transition: border-color 180ms var(--dash-ease), background 180ms var(--dash-ease);
+}
+
+.af-step-item:hover {
+  border-color: rgba(53, 216, 255, 0.28);
+  background: rgba(23, 105, 255, 0.08);
+}
+
+.af-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-family: var(--dash-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dash-cyan-soft);
+  background: linear-gradient(135deg, rgba(23, 105, 255, 0.3) 0%, rgba(53, 216, 255, 0.18) 100%);
+  border: 1px solid rgba(53, 216, 255, 0.38);
+  box-shadow: 0 0 14px rgba(23, 105, 255, 0.25);
+}
+
+.af-step-text {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--dash-text);
+  line-height: 1.45;
+}
+
+.af-telegram-cta {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 0.35rem;
+}
+
+.af-telegram-btn {
+  width: 100%;
+  min-height: 48px;
+  font-size: 0.94rem;
+}
+
+.af-telegram-btn .af-ext-icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.85;
+}
+
+.af-telegram-note {
+  font-size: 0.76rem;
+  color: var(--dash-text-muted);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   4. BOTTOM SECTION — FULL-WIDTH RECENT TRANSACTIONS TABLE
+   -------------------------------------------------------------------------- */
+.af-transactions-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .af-transactions-card {
+    padding: 1.5rem 1.7rem;
+    gap: 1.15rem;
+  }
+}
+
+.af-transactions-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Fixed-height independently scrollable table container with sticky header */
+.af-table-scroll {
+  width: 100%;
+  max-height: 360px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border-radius: var(--dash-radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(7, 11, 20, 0.55);
+  box-shadow: var(--dash-neu-inset);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(53, 216, 255, 0.32) rgba(7, 11, 20, 0.3);
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 768px) {
+  .af-table-scroll {
+    max-height: 390px;
+  }
+}
+
+.af-table-scroll:focus-visible {
+  outline: 2px solid var(--dash-cyan);
+  outline-offset: 2px;
+}
+
+.af-table-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.af-table-scroll::-webkit-scrollbar-track {
+  background: rgba(7, 11, 20, 0.45);
+}
+
+.af-table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(53, 216, 255, 0.28);
+  border-radius: 9999px;
+}
+
+.af-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(53, 216, 255, 0.48);
+}
+
+.af-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.af-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.9rem 1.05rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--dash-text-secondary);
+  background: rgba(11, 18, 34, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(53, 216, 255, 0.18);
+  white-space: nowrap;
+}
+
+.af-table thead th.af-col-status,
+.af-table tbody td.af-cell-status {
+  text-align: right;
+}
+
+.af-table tbody td {
+  padding: 0.9rem 1.05rem;
+  font-size: 0.86rem;
+  color: var(--dash-text);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  vertical-align: middle;
+}
+
+.af-tx-row {
+  transition: background 160ms var(--dash-ease);
+}
+
+.af-tx-row:hover {
+  background: rgba(23, 105, 255, 0.085);
+}
+
+.af-tx-row:last-child td {
+  border-bottom: none;
+}
+
+.af-cell-amount {
+  font-family: var(--dash-font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--dash-text);
+  white-space: nowrap;
+}
+
+.af-cell-date {
+  font-size: 0.82rem;
+  color: var(--dash-text-secondary);
+  white-space: nowrap;
+}
+
+.af-ref-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+}
+
+.af-ref-code {
+  font-family: var(--dash-font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dash-cyan-soft);
+  letter-spacing: 0.02em;
+}
+
+.af-ref-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 30px;
+  padding: 0.25rem 0.62rem;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dash-text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--dash-border);
+  box-shadow: var(--dash-neu-highlight);
+  transition:
+    color 160ms var(--dash-ease),
+    background 160ms var(--dash-ease),
+    border-color 160ms var(--dash-ease);
+}
+
+.af-ref-copy-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.af-ref-copy-btn:hover {
+  color: var(--dash-cyan-soft);
+  border-color: var(--dash-border-hover);
+  background: rgba(23, 105, 255, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   5. FULLSCREEN ACCESSIBLE QR CODE MODAL
+   -------------------------------------------------------------------------- */
+.af-qr-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(2, 5, 12, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms var(--dash-ease), visibility 240ms var(--dash-ease);
+}
+
+.af-qr-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.af-qr-modal {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem 1.35rem;
+  border-radius: 24px;
+  background: linear-gradient(175deg, rgba(16, 26, 48, 0.97) 0%, rgba(8, 13, 26, 0.99) 100%);
+  border-color: rgba(53, 216, 255, 0.34);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.85), 0 0 42px rgba(23, 105, 255, 0.28);
+  transform: translateY(14px) scale(0.95);
+  transition: transform 240ms var(--dash-ease);
+}
+
+@media (min-width: 640px) {
+  .af-qr-modal {
+    padding: 1.85rem 1.85rem 1.65rem;
+  }
+}
+
+.af-qr-modal-backdrop.is-open .af-qr-modal {
+  transform: translateY(0) scale(1);
+}
+
+.af-qr-modal-close {
+  position: absolute;
+  top: 0.95rem;
+  right: 0.95rem;
+  z-index: 2;
+}
+
+.af-qr-modal-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0 2.5rem;
+}
+
+.af-qr-modal-title {
+  font-family: var(--dash-font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--dash-text);
+}
+
+.af-qr-modal-number {
+  font-family: var(--dash-font-mono);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--dash-cyan-soft);
+  letter-spacing: 0.04em;
+}
+
+.af-qr-modal-frame {
+  width: min(360px, 76vw, 52dvh);
+  aspect-ratio: 1 / 1;
+  padding: 0.65rem;
+  border-radius: 20px;
+  background: rgba(5, 9, 18, 0.92);
+  border: 1px solid rgba(53, 216, 255, 0.34);
+  box-shadow: var(--dash-neu-inset), 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.af-qr-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+}
+
+.af-qr-modal-caption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--dash-text-secondary);
+  max-width: 38ch;
+}
+
+.af-qr-modal-caption svg {
+  width: 15px;
+  height: 15px;
+  color: var(--dash-cyan);
+  flex-shrink: 0;
+}

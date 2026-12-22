@@ -4,17 +4,19 @@ declare(strict_types=1);
 
 /**
  * Floating Glass Sidebar (Desktop & Tablet)
- * Expects $csrfToken in scope.
+ * Expects $csrfToken in scope. Optional: $activeNavKey (defaults to 'dashboard').
  */
 
+$activeNavKey = isset($activeNavKey) && is_string($activeNavKey) ? $activeNavKey : 'dashboard';
+
 $sidebarMainItems = [
-    ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard', 'active' => true, 'comingSoon' => null],
-    ['key' => 'new-order', 'label' => 'New Order', 'icon' => 'plus-circle', 'active' => false, 'comingSoon' => 'New Order page is coming soon.'],
-    ['key' => 'orders', 'label' => 'Orders', 'icon' => 'shopping-bag', 'active' => false, 'comingSoon' => 'Orders history page is coming soon.'],
-    ['key' => 'services', 'label' => 'Services', 'icon' => 'sparkles', 'active' => false, 'comingSoon' => 'Services catalog is coming soon.'],
-    ['key' => 'add-funds', 'label' => 'Add Funds', 'icon' => 'wallet', 'active' => false, 'comingSoon' => 'Add Funds page is coming soon.'],
-    ['key' => 'transactions', 'label' => 'Transactions', 'icon' => 'receipt', 'active' => false, 'comingSoon' => 'Transactions ledger is coming soon.'],
-    ['key' => 'support', 'label' => 'Support', 'icon' => 'life-buoy', 'active' => false, 'comingSoon' => 'Support tickets page is coming soon.'],
+    ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard', 'href' => '/dashboard.php', 'comingSoon' => null],
+    ['key' => 'new-order', 'label' => 'New Order', 'icon' => 'plus-circle', 'href' => null, 'comingSoon' => 'New Order page is coming soon.'],
+    ['key' => 'orders', 'label' => 'Orders', 'icon' => 'shopping-bag', 'href' => null, 'comingSoon' => 'Orders history page is coming soon.'],
+    ['key' => 'services', 'label' => 'Services', 'icon' => 'sparkles', 'href' => null, 'comingSoon' => 'Services catalog is coming soon.'],
+    ['key' => 'add-funds', 'label' => 'Add Funds', 'icon' => 'wallet', 'href' => '/add-funds.php', 'comingSoon' => null],
+    ['key' => 'transactions', 'label' => 'Transactions', 'icon' => 'receipt', 'href' => null, 'comingSoon' => 'Transactions ledger is coming soon.'],
+    ['key' => 'support', 'label' => 'Support', 'icon' => 'life-buoy', 'href' => null, 'comingSoon' => 'Support tickets page is coming soon.'],
 ];
 
 $sidebarAccountItems = [
@@ -45,26 +47,46 @@ $sidebarAccountItems = [
   <nav class="sidebar-nav" aria-label="Primary menu">
     <ul class="sidebar-list" role="list">
       <?php foreach ($sidebarMainItems as $item): ?>
+        <?php $isActive = $item['key'] === $activeNavKey; ?>
         <li class="sidebar-item">
-          <button
-            type="button"
-            class="sidebar-link<?= $item['active'] ? ' is-active' : '' ?>"
-            data-nav-key="<?= rg_e($item['key']) ?>"
-            data-nav-label="<?= rg_e($item['label']) ?>"
-            <?php if ($item['comingSoon'] !== null): ?>
-              data-coming-soon="<?= rg_e($item['comingSoon']) ?>"
-            <?php endif; ?>
-            <?= $item['active'] ? 'aria-current="page"' : '' ?>
-            title="<?= rg_e($item['label']) ?>"
-          >
-            <span class="sidebar-link-icon" aria-hidden="true">
-              <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
-            </span>
-            <span class="sidebar-label"><?= rg_e($item['label']) ?></span>
-            <?php if ($item['active']): ?>
-              <span class="sidebar-active-dot" aria-hidden="true"></span>
-            <?php endif; ?>
-          </button>
+          <?php if ($item['href'] !== null): ?>
+            <a
+              href="<?= rg_e($item['href']) ?>"
+              class="sidebar-link<?= $isActive ? ' is-active' : '' ?>"
+              data-nav-key="<?= rg_e($item['key']) ?>"
+              data-nav-label="<?= rg_e($item['label']) ?>"
+              <?= $isActive ? 'aria-current="page"' : '' ?>
+              title="<?= rg_e($item['label']) ?>"
+            >
+              <span class="sidebar-link-icon" aria-hidden="true">
+                <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
+              </span>
+              <span class="sidebar-label"><?= rg_e($item['label']) ?></span>
+              <?php if ($isActive): ?>
+                <span class="sidebar-active-dot" aria-hidden="true"></span>
+              <?php endif; ?>
+            </a>
+          <?php else: ?>
+            <button
+              type="button"
+              class="sidebar-link<?= $isActive ? ' is-active' : '' ?>"
+              data-nav-key="<?= rg_e($item['key']) ?>"
+              data-nav-label="<?= rg_e($item['label']) ?>"
+              <?php if ($item['comingSoon'] !== null): ?>
+                data-coming-soon="<?= rg_e($item['comingSoon']) ?>"
+              <?php endif; ?>
+              <?= $isActive ? 'aria-current="page"' : '' ?>
+              title="<?= rg_e($item['label']) ?>"
+            >
+              <span class="sidebar-link-icon" aria-hidden="true">
+                <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
+              </span>
+              <span class="sidebar-label"><?= rg_e($item['label']) ?></span>
+              <?php if ($isActive): ?>
+                <span class="sidebar-active-dot" aria-hidden="true"></span>
+              <?php endif; ?>
+            </button>
+          <?php endif; ?>
         </li>
       <?php endforeach; ?>
     </ul>

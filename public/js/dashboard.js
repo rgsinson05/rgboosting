@@ -90,6 +90,9 @@
     document.addEventListener("click", (event) => {
       const navTrigger = event.target.closest("[data-nav-key]");
       if (navTrigger) {
+        if (navTrigger.tagName === "A") {
+          return;
+        }
         const key = navTrigger.getAttribute("data-nav-key") || "dashboard";
         const comingSoonMsg = navTrigger.getAttribute("data-coming-soon");
         setActiveNav(key);

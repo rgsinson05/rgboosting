@@ -5,8 +5,10 @@ declare(strict_types=1);
 /**
  * Top Navbar (Desktop Minimal Navbar + Dedicated Mobile Header)
  * Expects $customer, $balance, $dashboard['notifications'], $csrfToken in scope.
+ * Optional: $navbarPageTitle (defaults to 'Dashboard').
  */
 
+$navbarPageTitle = isset($navbarPageTitle) && is_string($navbarPageTitle) ? $navbarPageTitle : 'Dashboard';
 $notifications = $dashboard['notifications'];
 $unreadCount = 0;
 foreach ($notifications as $notif) {
@@ -26,25 +28,24 @@ foreach ($notifications as $notif) {
     <!-- Desktop Page Title (>= 768px) -->
     <div class="navbar-title-wrap">
       <span class="navbar-eyebrow">Client Portal</span>
-      <h2 class="navbar-page-title" id="navbar-page-title">Dashboard</h2>
+      <h2 class="navbar-page-title" id="navbar-page-title"><?= rg_e($navbarPageTitle) ?></h2>
     </div>
   </div>
 
   <div class="navbar-right">
     <!-- Account Balance Display (Desktop) -->
-    <button
-      type="button"
+    <a
+      href="/add-funds.php"
       class="balance-pill"
       id="navbar-balance-btn"
-      data-coming-soon="Add Funds page is coming soon."
-      aria-label="Account balance <?= rg_e($balance['formatted']) ?>. Add funds coming soon."
+      aria-label="Account balance <?= rg_e($balance['formatted']) ?>. Go to Add Funds."
     >
       <span class="balance-pill-icon" aria-hidden="true">
         <i data-lucide="wallet"></i>
       </span>
       <span class="balance-pill-label">Balance</span>
       <span class="balance-pill-value"><?= rg_e($balance['formatted']) ?></span>
-    </button>
+    </a>
 
     <!-- Notification Bell + Dropdown -->
     <div class="nav-dropdown-wrap" id="notif-dropdown-wrap">
@@ -147,15 +148,14 @@ foreach ($notifications as $notif) {
           <span>My Account</span>
         </button>
 
-        <button
-          type="button"
+        <a
+          href="/add-funds.php"
           class="dropdown-menu-item"
           role="menuitem"
-          data-coming-soon="Add Funds page is coming soon."
         >
           <i data-lucide="wallet" aria-hidden="true"></i>
           <span>Add Funds</span>
-        </button>
+        </a>
 
         <button
           type="button"

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-labelledby="qr-placeholder-title qr-placeholder-desc">
+  <title id="qr-placeholder-title">GCash QR Code Placeholder</title>
+  <desc id="qr-placeholder-desc">Non-scannable placeholder graphic indicating where the official GCash QR code image will be placed.</desc>
+
+  <defs>
+    <linearGradient id="rgBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1326" />
+      <stop offset="55%" stop-color="#0E1B36" />
+      <stop offset="100%" stop-color="#071020" />
+    </linearGradient>
+    <linearGradient id="rgAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1769FF" />
+      <stop offset="100%" stop-color="#35D8FF" />
+    </linearGradient>
+    <linearGradient id="rgCardGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1769FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#35D8FF" stop-opacity="0.04" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Dark Frame -->
+  <rect x="0" y="0" width="420" height="420" rx="28" fill="url(#rgBg)" />
+  <rect x="10" y="10" width="400" height="400" rx="22" fill="url(#rgCardGlow)" stroke="url(#rgAccent)" stroke-opacity="0.45" stroke-width="2" />
+
+  <!-- Subtle Non-QR Background Grid -->
+  <g stroke="#35D8FF" stroke-opacity="0.07" stroke-width="1">
+    <line x1="70" y1="60" x2="70" y2="360" />
+    <line x1="120" y1="60" x2="120" y2="360" />
+    <line x1="170" y1="60" x2="170" y2="360" />
+    <line x1="220" y1="60" x2="220" y2="360" />
+    <line x1="270" y1="60" x2="270" y2="360" />
+    <line x1="320" y1="60" x2="320" y2="360" />
+    <line x1="350" y1="60" x2="350" y2="360" />
+    <line x1="60" y1="100" x2="360" y2="100" />
+    <line x1="60" y1="150" x2="360" y2="150" />
+    <line x1="60" y1="200" x2="360" y2="200" />
+    <line x1="60" y1="250" x2="360" y2="250" />
+    <line x1="60" y1="300" x2="360" y2="300" />
+    <line x1="60" y1="340" x2="360" y2="340" />
+  </g>
+
+  <!-- Inner Dashed Placeholder Area -->
+  <rect x="44" y="44" width="332" height="332" rx="18" fill="#070B14" fill-opacity="0.72" stroke="#35D8FF" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="10 8" />
+
+  <!-- Corner Scan Viewfinder Brackets -->
+  <g stroke="url(#rgAccent)" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M148 112 H126 A10 10 0 0 0 116 122 V144" />
+    <path d="M272 112 H294 A10 10 0 0 1 304 122 V144" />
+    <path d="M148 238 H126 A10 10 0 0 1 116 228 V206" />
+    <path d="M272 238 H294 A10 10 0 0 0 304 228 V206" />
+  </g>
+
+  <!-- Non-Scannable Center Emblem (Image/Placeholder Icon) -->
+  <rect x="166" y="132" width="88" height="86" rx="16" fill="#0F1B33" stroke="#268BFF" stroke-opacity="0.6" stroke-width="2" />
+  <circle cx="194" cy="158" r="7" fill="#35D8FF" fill-opacity="0.85" />
+  <path d="M174 202 L198 176 L216 194 L230 180 L246 202 Z" fill="#1769FF" fill-opacity="0.55" stroke="#7EE7FF" stroke-width="2" stroke-linejoin="round" />
+
+  <!-- Clear Placeholder Warning Badge -->
+  <rect x="108" y="256" width="204" height="28" rx="14" fill="#1769FF" fill-opacity="0.2" stroke="#35D8FF" stroke-opacity="0.5" stroke-width="1" />
+  <text x="210" y="274" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#7EE7FF">
+    PLACEHOLDER ONLY
+  </text>
+
+  <!-- Primary Label -->
+  <text x="210" y="314" text-anchor="middle" font-family="Sora, Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#F5F8FF">
+    GCash QR Asset
+  </text>
+
+  <!-- Sub-label -->
+  <text x="210" y="338" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" fill="#94A3B8">
+    Not a valid payment QR code
+  </text>
+  <text x="210" y="356" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B">
+    Replace with official GCash QR before launch
+  </text>
+</svg>
