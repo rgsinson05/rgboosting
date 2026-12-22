@@ -54,6 +54,14 @@ $moreSheetItems = [
         'comingSoon' => null,
     ],
     [
+        'key' => 'account',
+        'label' => 'My Account',
+        'desc' => 'View and edit your profile',
+        'icon' => 'user',
+        'href' => '/my-account.php',
+        'comingSoon' => null,
+    ],
+    [
         'key' => 'settings',
         'label' => 'Settings',
         'desc' => 'Manage account preferences',
@@ -190,7 +198,7 @@ $mobileBalanceFormatted = isset($balance['formatted']) ? (string) $balance['form
     <?php
       $isActive = $item['key'] === $activeNavKey
           || ($item['key'] === 'funds' && in_array($activeNavKey, ['add-funds', 'transactions'], true))
-          || ($item['key'] === 'more' && in_array($activeNavKey, ['services', 'support', 'settings'], true));
+          || ($item['key'] === 'more' && in_array($activeNavKey, ['services', 'support', 'account', 'settings'], true));
     ?>
     <?php if ($item['href'] !== null): ?>
       <a

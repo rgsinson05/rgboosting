@@ -23,6 +23,7 @@
     transactions: "funds",
     services: "more",
     support: "more",
+    account: "more",
     settings: "more",
   };
 

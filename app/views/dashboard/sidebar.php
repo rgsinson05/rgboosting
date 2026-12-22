@@ -20,8 +20,8 @@ $sidebarMainItems = [
 ];
 
 $sidebarAccountItems = [
-    ['key' => 'account', 'label' => 'My Account', 'icon' => 'user', 'active' => false, 'comingSoon' => 'My Account page is coming soon.'],
-    ['key' => 'settings', 'label' => 'Settings', 'icon' => 'settings', 'active' => false, 'comingSoon' => 'Settings page is coming soon.'],
+    ['key' => 'account', 'label' => 'My Account', 'icon' => 'user', 'href' => '/my-account.php'],
+    ['key' => 'settings', 'label' => 'Settings', 'icon' => 'settings', 'href' => '/settings.php'],
 ];
 ?>
 <aside class="dash-sidebar glass-surface" id="dash-sidebar" aria-label="Client Navigation">
@@ -95,20 +95,24 @@ $sidebarAccountItems = [
 
     <ul class="sidebar-list sidebar-list-account" role="list">
       <?php foreach ($sidebarAccountItems as $item): ?>
+        <?php $isActive = $item['key'] === $activeNavKey; ?>
         <li class="sidebar-item">
-          <button
-            type="button"
-            class="sidebar-link"
+          <a
+            href="<?= rg_e($item['href']) ?>"
+            class="sidebar-link<?= $isActive ? ' is-active' : '' ?>"
             data-nav-key="<?= rg_e($item['key']) ?>"
             data-nav-label="<?= rg_e($item['label']) ?>"
-            data-coming-soon="<?= rg_e($item['comingSoon']) ?>"
+            <?= $isActive ? 'aria-current="page"' : '' ?>
             title="<?= rg_e($item['label']) ?>"
           >
             <span class="sidebar-link-icon" aria-hidden="true">
               <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
             </span>
             <span class="sidebar-label"><?= rg_e($item['label']) ?></span>
-          </button>
+            <?php if ($isActive): ?>
+              <span class="sidebar-active-dot" aria-hidden="true"></span>
+            <?php endif; ?>
+          </a>
         </li>
       <?php endforeach; ?>
 

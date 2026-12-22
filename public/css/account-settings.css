@@ -1,0 +1,758 @@
+/* ==========================================================================
+   RG BOOSTING — MY ACCOUNT & SETTINGS PAGES (Isolated Styles)
+   Reuses global dashboard tokens & glassmorphism primitives from
+   public/css/dashboard.css without duplicating or altering global rules.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SHARED PAGE LAYOUT & HEADING
+   -------------------------------------------------------------------------- */
+.acct-content {
+  gap: 1.25rem;
+}
+
+.acct-page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.15rem 0.1rem 0;
+}
+
+.acct-page-title {
+  font-family: var(--dash-font-display);
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--dash-text);
+}
+
+.acct-page-subtitle {
+  font-size: 0.92rem;
+  color: var(--dash-text-secondary);
+  max-width: 60ch;
+}
+
+.acct-center-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0.5rem 0 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. MY ACCOUNT — CENTERED PROFILE CARD
+   -------------------------------------------------------------------------- */
+.acct-profile-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(23, 105, 255, 0.2) 0%, transparent 55%),
+    linear-gradient(170deg, rgba(16, 28, 52, 0.84) 0%, rgba(9, 15, 29, 0.92) 100%);
+  border-color: rgba(53, 216, 255, 0.22);
+  box-shadow: var(--dash-shadow-glow), var(--dash-neu-highlight), var(--dash-neu-depth);
+}
+
+@media (min-width: 640px) {
+  .acct-profile-card {
+    padding: 2.5rem 2.25rem 2.1rem;
+  }
+}
+
+.acct-avatar-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.acct-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 9999px;
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--dash-font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #F5F8FF;
+  background: linear-gradient(145deg, #1E40AF 0%, #0F3B99 48%, #07193D 100%);
+  border: 1.5px solid rgba(53, 216, 255, 0.45);
+  box-shadow:
+    0 0 28px rgba(23, 105, 255, 0.42),
+    0 12px 28px rgba(2, 6, 18, 0.65),
+    inset 0 2px 6px rgba(126, 231, 255, 0.24),
+    inset 0 -4px 10px rgba(2, 6, 18, 0.55);
+  user-select: none;
+  transition: box-shadow 220ms var(--dash-ease), border-color 220ms var(--dash-ease);
+}
+
+@media (min-width: 640px) {
+  .acct-avatar {
+    width: 108px;
+    height: 108px;
+    font-size: 2.25rem;
+  }
+}
+
+.acct-profile-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.acct-profile-username {
+  font-family: var(--dash-font-display);
+  font-size: clamp(1.35rem, 2.8vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dash-text);
+  word-break: break-word;
+}
+
+.acct-profile-email {
+  font-size: 0.94rem;
+  color: var(--dash-text-secondary);
+  word-break: break-all;
+}
+
+.acct-details-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.acct-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--dash-radius-md);
+  background: rgba(5, 10, 22, 0.62);
+  border: 1px solid var(--dash-border);
+  box-shadow: var(--dash-neu-inset);
+}
+
+.acct-detail-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(23, 105, 255, 0.14);
+  border: 1px solid rgba(53, 216, 255, 0.22);
+  color: var(--dash-cyan-soft);
+  flex-shrink: 0;
+}
+
+.acct-detail-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.acct-detail-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.acct-detail-label {
+  font-family: var(--dash-font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--dash-text-muted);
+}
+
+.acct-detail-value {
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--dash-text);
+  overflow-wrap: anywhere;
+}
+
+.acct-profile-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.25rem;
+}
+
+.acct-edit-btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 46px;
+}
+
+@media (min-width: 480px) {
+  .acct-edit-btn {
+    width: auto;
+    min-width: 196px;
+  }
+}
+
+.acct-demo-note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--dash-text-muted);
+  text-align: left;
+}
+
+.acct-demo-note svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--dash-cyan-soft);
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   3. SETTINGS — DEDICATED SECURITY CARD
+   -------------------------------------------------------------------------- */
+.acct-settings-card {
+  width: 100%;
+  max-width: 680px;
+  padding: 1.6rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  background:
+    radial-gradient(circle at 96% 12%, rgba(53, 216, 255, 0.14) 0%, transparent 48%),
+    linear-gradient(170deg, rgba(16, 28, 52, 0.84) 0%, rgba(9, 15, 29, 0.92) 100%);
+  border-color: rgba(53, 216, 255, 0.22);
+  box-shadow: var(--dash-shadow-glow), var(--dash-neu-highlight), var(--dash-neu-depth);
+}
+
+@media (min-width: 640px) {
+  .acct-settings-card {
+    padding: 2rem 2.1rem;
+  }
+}
+
+.acct-security-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .acct-security-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+
+.acct-security-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.acct-security-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(23, 105, 255, 0.3) 0%, rgba(53, 216, 255, 0.18) 100%);
+  border: 1px solid rgba(53, 216, 255, 0.36);
+  color: var(--dash-cyan);
+  box-shadow: 0 0 22px rgba(23, 105, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.acct-security-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.acct-security-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.acct-security-title {
+  font-family: var(--dash-font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--dash-text);
+}
+
+.acct-security-desc {
+  font-size: 0.92rem;
+  color: var(--dash-text-secondary);
+  line-height: 1.5;
+}
+
+.acct-security-btn {
+  width: 100%;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .acct-security-btn {
+    width: auto;
+  }
+}
+
+.acct-settings-divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   4. CENTERED DARK GLASSMORPHISM MODALS
+   -------------------------------------------------------------------------- */
+.acct-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(3, 6, 14, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms var(--dash-ease), visibility 220ms var(--dash-ease);
+  overflow-y: auto;
+}
+
+.acct-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.acct-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 1.65rem 1.4rem 1.5rem;
+  background:
+    radial-gradient(circle at 90% 4%, rgba(53, 216, 255, 0.14) 0%, transparent 45%),
+    linear-gradient(175deg, rgba(14, 24, 44, 0.96) 0%, rgba(7, 12, 24, 0.98) 100%);
+  border: 1px solid rgba(53, 216, 255, 0.28);
+  border-radius: var(--dash-radius);
+  box-shadow:
+    0 28px 70px rgba(2, 6, 18, 0.8),
+    0 0 36px rgba(23, 105, 255, 0.2),
+    var(--dash-neu-highlight);
+  transform: translateY(10px) scale(0.98);
+  transition: transform 220ms var(--dash-ease);
+}
+
+@media (min-width: 520px) {
+  .acct-modal {
+    padding: 1.9rem 1.85rem 1.7rem;
+  }
+}
+
+.acct-modal-backdrop.is-open .acct-modal {
+  transform: translateY(0) scale(1);
+}
+
+.acct-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.acct-modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-right: 2.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.acct-modal-title {
+  font-family: var(--dash-font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dash-text);
+}
+
+.acct-modal-subtitle {
+  font-size: 0.88rem;
+  color: var(--dash-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   5. MODAL FORM FIELDS, AVATAR PREVIEW & VALIDATION
+   -------------------------------------------------------------------------- */
+.acct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.acct-avatar-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--dash-radius-md);
+  background: rgba(5, 10, 22, 0.56);
+  border: 1px solid var(--dash-border);
+}
+
+.acct-avatar-sm {
+  width: 48px;
+  height: 48px;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.acct-avatar-preview-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.acct-avatar-preview-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--dash-text);
+}
+
+.acct-avatar-preview-hint {
+  font-size: 0.78rem;
+  color: var(--dash-text-muted);
+}
+
+.acct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.acct-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--dash-text);
+}
+
+.acct-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.acct-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--dash-radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(5, 10, 22, 0.78);
+  box-shadow: var(--dash-neu-inset);
+  color: var(--dash-text);
+  font-size: 0.94rem;
+  transition: border-color 180ms var(--dash-ease), box-shadow 180ms var(--dash-ease), background-color 180ms var(--dash-ease);
+}
+
+.acct-input::placeholder {
+  color: var(--dash-text-muted);
+}
+
+.acct-input:hover {
+  border-color: rgba(53, 216, 255, 0.28);
+}
+
+.acct-input:focus {
+  outline: none;
+  border-color: var(--dash-cyan);
+  box-shadow: var(--dash-neu-inset), 0 0 0 3px rgba(53, 216, 255, 0.18);
+  background: rgba(7, 13, 28, 0.92);
+}
+
+.acct-input.has-toggle {
+  padding-right: 2.85rem;
+}
+
+.acct-input.is-invalid {
+  border-color: rgba(248, 113, 113, 0.72);
+  box-shadow: var(--dash-neu-inset), 0 0 0 3px rgba(248, 113, 113, 0.14);
+}
+
+.acct-input.is-valid {
+  border-color: rgba(52, 211, 153, 0.56);
+}
+
+.acct-pw-toggle {
+  position: absolute;
+  right: 0.45rem;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--dash-text-secondary);
+  transition: color 160ms var(--dash-ease), background-color 160ms var(--dash-ease);
+}
+
+.acct-pw-toggle:hover {
+  color: var(--dash-cyan-soft);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.acct-pw-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.acct-pw-toggle .icon-hide {
+  display: none;
+}
+
+.acct-pw-toggle.is-visible .icon-show {
+  display: none;
+}
+
+.acct-pw-toggle.is-visible .icon-hide {
+  display: block;
+}
+
+.acct-field-error {
+  font-size: 0.79rem;
+  font-weight: 500;
+  color: var(--dash-danger);
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   6. PASSWORD STRENGTH METER & REQUIREMENTS CHECKLIST
+   -------------------------------------------------------------------------- */
+.acct-strength-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--dash-radius-sm);
+  background: rgba(5, 10, 22, 0.58);
+  border: 1px solid var(--dash-border);
+}
+
+.acct-strength-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.acct-strength-title {
+  color: var(--dash-text-secondary);
+  font-weight: 500;
+}
+
+.acct-strength-label {
+  font-family: var(--dash-font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dash-text-muted);
+}
+
+.acct-strength-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.acct-strength-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 9999px;
+  background: var(--dash-text-muted);
+  transition: width 220ms var(--dash-ease), background-color 220ms var(--dash-ease);
+}
+
+.acct-strength-box[data-strength="weak"] .acct-strength-label {
+  color: var(--dash-danger);
+}
+
+.acct-strength-box[data-strength="weak"] .acct-strength-bar {
+  width: 25%;
+  background: var(--dash-danger);
+}
+
+.acct-strength-box[data-strength="fair"] .acct-strength-label {
+  color: var(--dash-warning);
+}
+
+.acct-strength-box[data-strength="fair"] .acct-strength-bar {
+  width: 50%;
+  background: var(--dash-warning);
+}
+
+.acct-strength-box[data-strength="good"] .acct-strength-label {
+  color: var(--dash-cyan);
+}
+
+.acct-strength-box[data-strength="good"] .acct-strength-bar {
+  width: 75%;
+  background: linear-gradient(90deg, var(--dash-blue-bright), var(--dash-cyan));
+}
+
+.acct-strength-box[data-strength="strong"] .acct-strength-label {
+  color: var(--dash-success);
+}
+
+.acct-strength-box[data-strength="strong"] .acct-strength-bar {
+  width: 100%;
+  background: linear-gradient(90deg, #10B981, var(--dash-success));
+}
+
+.acct-checklist {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.42rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--dash-radius-sm);
+  background: rgba(5, 10, 22, 0.5);
+  border: 1px solid var(--dash-border);
+}
+
+@media (min-width: 440px) {
+  .acct-checklist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.acct-req-item {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.79rem;
+  color: var(--dash-text-muted);
+  transition: color 180ms var(--dash-ease);
+}
+
+.acct-req-item.is-met {
+  color: var(--dash-success);
+}
+
+.acct-req-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  flex-shrink: 0;
+  transition: background-color 180ms var(--dash-ease), border-color 180ms var(--dash-ease), color 180ms var(--dash-ease);
+}
+
+.acct-req-icon svg {
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  transition: opacity 180ms var(--dash-ease);
+}
+
+.acct-req-item.is-met .acct-req-icon {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.65);
+  color: var(--dash-success);
+}
+
+.acct-req-item.is-met .acct-req-icon svg {
+  opacity: 1;
+}
+
+.acct-modal-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.48rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--dash-radius-sm);
+  background: rgba(23, 105, 255, 0.08);
+  border: 1px solid rgba(53, 216, 255, 0.2);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--dash-text-secondary);
+}
+
+.acct-modal-note svg {
+  width: 15px;
+  height: 15px;
+  color: var(--dash-cyan-soft);
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+}
+
+.acct-modal-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+@media (min-width: 440px) {
+  .acct-modal-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+.acct-modal-actions .btn {
+  min-height: 44px;
+  justify-content: center;
+}
+
+.acct-modal-actions .btn-primary:disabled,
+.acct-modal-actions .btn-primary[aria-disabled="true"] {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acct-avatar,
+  .acct-modal-backdrop,
+  .acct-modal,
+  .acct-strength-bar,
+  .acct-req-item,
+  .acct-req-icon {
+    transition: none;
+  }
+}

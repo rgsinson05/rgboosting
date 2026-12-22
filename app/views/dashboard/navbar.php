@@ -138,15 +138,14 @@ foreach ($notifications as $notif) {
 
         <div class="dropdown-divider" role="separator"></div>
 
-        <button
-          type="button"
+        <a
+          href="/my-account.php"
           class="dropdown-menu-item"
           role="menuitem"
-          data-coming-soon="My Account page is coming soon."
         >
           <i data-lucide="user" aria-hidden="true"></i>
           <span>My Account</span>
-        </button>
+        </a>
 
         <a
           href="/add-funds.php"
@@ -157,15 +156,14 @@ foreach ($notifications as $notif) {
           <span>Add Funds</span>
         </a>
 
-        <button
-          type="button"
+        <a
+          href="/settings.php"
           class="dropdown-menu-item"
           role="menuitem"
-          data-coming-soon="Settings page is coming soon."
         >
           <i data-lucide="settings" aria-hidden="true"></i>
           <span>Settings</span>
-        </button>
+        </a>
 
         <div class="dropdown-divider" role="separator"></div>
 
