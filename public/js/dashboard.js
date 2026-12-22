@@ -18,12 +18,22 @@
     "status-cancelled",
   ];
 
+  const MOBILE_NAV_PARENT = {
+    "add-funds": "funds",
+    transactions: "funds",
+    services: "more",
+    support: "more",
+    settings: "more",
+  };
+
   const state = {
     activeFilter: "all",
     searchQuery: "",
     activeNav: "dashboard",
     lastFocusedBeforeModal: null,
     currentModalOrderId: null,
+    activeSheetId: null,
+    lastSheetTrigger: null,
   };
 
   function notify(type, message, title) {
@@ -74,9 +84,12 @@
 
   function setActiveNav(navKey) {
     state.activeNav = navKey;
+    const mobileActiveKey = MOBILE_NAV_PARENT[navKey] || navKey;
     const navButtons = document.querySelectorAll("[data-nav-key]");
     navButtons.forEach((btn) => {
-      const isMatch = btn.getAttribute("data-nav-key") === navKey;
+      const btnKey = btn.getAttribute("data-nav-key");
+      const isMobileBarBtn = Boolean(btn.closest("#mobile-bottom-nav"));
+      const isMatch = isMobileBarBtn ? btnKey === mobileActiveKey : btnKey === navKey;
       btn.classList.toggle("is-active", isMatch);
       if (isMatch) {
         btn.setAttribute("aria-current", "page");
@@ -86,12 +99,102 @@
     });
   }
 
+  function closeMobileSheet(options = {}) {
+    const { restoreFocus = false } = options;
+    const backdrop = document.getElementById("mobile-sheet-backdrop");
+    const activeId = state.activeSheetId;
+
+    document.querySelectorAll(".mobile-sheet.is-open").forEach((sheet) => {
+      sheet.classList.remove("is-open");
+      sheet.setAttribute("aria-hidden", "true");
+    });
+
+    document.querySelectorAll("[data-sheet-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-expanded", "false");
+    });
+
+    if (backdrop) {
+      backdrop.classList.remove("is-open");
+    }
+
+    document.body.classList.remove("sheet-open");
+
+    const triggerToFocus = state.lastSheetTrigger;
+    state.activeSheetId = null;
+    state.lastSheetTrigger = null;
+
+    if (restoreFocus && activeId && triggerToFocus && typeof triggerToFocus.focus === "function") {
+      triggerToFocus.focus();
+    }
+  }
+
+  function openMobileSheet(sheetId, triggerEl) {
+    const sheet = document.getElementById(sheetId);
+    const backdrop = document.getElementById("mobile-sheet-backdrop");
+    if (!sheet || !backdrop) return;
+
+    closeAllDropdowns();
+
+    // If switching from another sheet, close the previous one without restoring focus
+    if (state.activeSheetId && state.activeSheetId !== sheetId) {
+      closeMobileSheet({ restoreFocus: false });
+    }
+
+    state.activeSheetId = sheetId;
+    state.lastSheetTrigger = triggerEl || document.activeElement;
+
+    document.querySelectorAll("[data-sheet-toggle]").forEach((btn) => {
+      const matches = btn.getAttribute("data-sheet-toggle") === sheetId;
+      btn.setAttribute("aria-expanded", matches ? "true" : "false");
+    });
+
+    backdrop.classList.add("is-open");
+    sheet.classList.add("is-open");
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.classList.add("sheet-open");
+    sheet.focus();
+  }
+
+  function initMobileSheets() {
+    const backdrop = document.getElementById("mobile-sheet-backdrop");
+    if (backdrop) {
+      backdrop.addEventListener("click", () => {
+        closeMobileSheet({ restoreFocus: true });
+      });
+    }
+
+    document.querySelectorAll("[data-sheet-close]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeMobileSheet({ restoreFocus: true });
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 768 && state.activeSheetId) {
+        closeMobileSheet({ restoreFocus: false });
+      }
+    });
+  }
+
   function initNavigationAndComingSoon() {
     document.addEventListener("click", (event) => {
+      const sheetTrigger = event.target.closest("[data-sheet-toggle]");
+      if (sheetTrigger) {
+        const targetSheetId = sheetTrigger.getAttribute("data-sheet-toggle");
+        if (!targetSheetId) return;
+        if (state.activeSheetId === targetSheetId) {
+          closeMobileSheet({ restoreFocus: true });
+        } else {
+          openMobileSheet(targetSheetId, sheetTrigger);
+        }
+        return;
+      }
+
       const navTrigger = event.target.closest("[data-nav-key]");
       if (navTrigger) {
         const key = navTrigger.getAttribute("data-nav-key") || "dashboard";
         const comingSoonMsg = navTrigger.getAttribute("data-coming-soon");
+        closeMobileSheet({ restoreFocus: false });
         setActiveNav(key);
 
         if (key === "dashboard") {
@@ -109,6 +212,7 @@
       if (comingSoonTrigger) {
         const message = comingSoonTrigger.getAttribute("data-coming-soon") || "This feature is coming soon.";
         closeAllDropdowns();
+        closeMobileSheet({ restoreFocus: false });
         notify("info", message, "Coming Soon");
       }
     });
@@ -163,6 +267,7 @@
       notifBtn.addEventListener("click", (event) => {
         event.stopPropagation();
         const willOpen = notifMenu.hidden;
+        closeMobileSheet({ restoreFocus: false });
         closeAllDropdowns();
         setDropdownOpen(notifBtn, notifMenu, willOpen);
       });
@@ -172,6 +277,7 @@
       profileBtn.addEventListener("click", (event) => {
         event.stopPropagation();
         const willOpen = profileMenu.hidden;
+        closeMobileSheet({ restoreFocus: false });
         closeAllDropdowns();
         setDropdownOpen(profileBtn, profileMenu, willOpen);
       });
@@ -477,6 +583,7 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         closeAllDropdowns();
+        closeMobileSheet({ restoreFocus: true });
         closeOrderModal();
       }
     });
@@ -488,6 +595,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     initIcons();
     initSidebar();
+    initMobileSheets();
     initNavigationAndComingSoon();
     initDropdowns();
     initOrdersFiltering();
