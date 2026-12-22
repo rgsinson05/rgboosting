@@ -104,15 +104,14 @@ $clientPayload = [
                 </span>
               </button>
 
-              <button
-                type="button"
+              <a
+                href="/new-order.php"
                 class="btn btn-primary dash-cta-btn"
                 id="create-new-order-btn"
-                data-coming-soon="New Order page is coming soon."
               >
                 <i data-lucide="plus-circle" aria-hidden="true"></i>
                 <span>Create New Order</span>
-              </button>
+              </a>
             </div>
           </section>
 

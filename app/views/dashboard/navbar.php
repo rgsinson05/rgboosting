@@ -5,8 +5,10 @@ declare(strict_types=1);
 /**
  * Top Navbar (Desktop Minimal Navbar + Dedicated Mobile Header)
  * Expects $customer, $balance, $dashboard['notifications'], $csrfToken in scope.
+ * Optional $navbarTitle.
  */
 
+$navbarTitle = $navbarTitle ?? (($activePage ?? 'dashboard') === 'new-order' ? 'New Order' : 'Dashboard');
 $notifications = $dashboard['notifications'];
 $unreadCount = 0;
 foreach ($notifications as $notif) {
@@ -26,7 +28,7 @@ foreach ($notifications as $notif) {
     <!-- Desktop Page Title (>= 768px) -->
     <div class="navbar-title-wrap">
       <span class="navbar-eyebrow">Client Portal</span>
-      <h2 class="navbar-page-title" id="navbar-page-title">Dashboard</h2>
+      <h2 class="navbar-page-title" id="navbar-page-title"><?= rg_e($navbarTitle) ?></h2>
     </div>
   </div>
 

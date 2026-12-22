@@ -92,16 +92,22 @@
       if (navTrigger) {
         const key = navTrigger.getAttribute("data-nav-key") || "dashboard";
         const comingSoonMsg = navTrigger.getAttribute("data-coming-soon");
-        setActiveNav(key);
 
-        if (key === "dashboard") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+        if (navTrigger.tagName === "A" && navTrigger.getAttribute("href")) {
+          const targetHref = navTrigger.getAttribute("href");
+          if (targetHref === window.location.pathname) {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
           return;
         }
 
         if (comingSoonMsg) {
           notify("info", comingSoonMsg, "Coming Soon");
+          return;
         }
+
+        setActiveNav(key);
         return;
       }
 
