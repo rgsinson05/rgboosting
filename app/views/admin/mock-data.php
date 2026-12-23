@@ -21,6 +21,7 @@ if (!function_exists('rg_admin_nav_items')) {
         return [
             ['key' => 'overview', 'label' => 'Overview', 'icon' => 'layout-dashboard', 'href' => '/admin/index.php', 'comingSoon' => null],
             ['key' => 'orders', 'label' => 'Orders', 'icon' => 'shopping-bag', 'href' => '/admin/orders.php', 'comingSoon' => null],
+            ['key' => 'notifications', 'label' => 'Notifications', 'icon' => 'bell', 'href' => '/admin/notifications.php', 'comingSoon' => null],
             ['key' => 'users', 'label' => 'Users', 'icon' => 'users', 'href' => null, 'comingSoon' => 'Users management page is not yet implemented.'],
             ['key' => 'services', 'label' => 'Services', 'icon' => 'sparkles', 'href' => null, 'comingSoon' => 'Services management page is not yet implemented.'],
             ['key' => 'providers', 'label' => 'Providers', 'icon' => 'server', 'href' => null, 'comingSoon' => 'Providers management page is not yet implemented.'],

@@ -16,6 +16,7 @@ require_once RG_APP . '/env.php';
 rg_load_env(RG_ROOT . '/.env');
 require_once RG_APP . '/helpers.php';
 require_once RG_APP . '/views/admin/mock-data.php';
+require_once RG_APP . '/views/admin/notifications-bootstrap.php';
 
 rg_send_security_headers(false);
 
@@ -55,16 +56,24 @@ $clientPayload = [
   />
   <link rel="stylesheet" href="/css/dashboard.css" />
   <link rel="stylesheet" href="/css/admin-dashboard.css" />
+  <link rel="stylesheet" href="/css/admin-notifications.css" />
 
   <script nonce="<?= rg_e(rg_csp_nonce()) ?>">
     window.RG_ADMIN_OVERVIEW_DATA = <?= json_encode(
         $clientPayload,
         JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE
     ) ?>;
+    window.RG_ADMIN_NOTIFICATIONS_DATA = <?= json_encode(
+        $rgAdminNotificationsPayload,
+        JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE
+    ) ?>;
   </script>
   <script src="/assets/vendor/lucide.min.js" defer></script>
   <script src="/js/notifications.js" defer></script>
   <script src="/js/admin-dashboard.js" defer></script>
+  <script src="/js/admin-notifications-store.js" defer></script>
+  <script src="/js/admin-notification-details.js" defer></script>
+  <script src="/js/admin-notification-bell.js" defer></script>
 </head>
 <body class="dash-page adm-page">
   <a class="skip-link" href="#admin-main">Skip to admin overview content</a>
@@ -337,5 +346,6 @@ $clientPayload = [
       </main>
     </div>
   </div>
+  <?php require RG_APP . '/views/admin/notification-details-modal.php'; ?>
 </body>
 </html>

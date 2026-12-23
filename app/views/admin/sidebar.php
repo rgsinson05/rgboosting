@@ -69,6 +69,9 @@ $adminProfile = isset($adminProfile) && is_array($adminProfile) ? $adminProfile 
                 <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
               </span>
               <span class="adm-sidebar-label adm-nav-text"><?= rg_e($item['label']) ?></span>
+              <?php if ($item['key'] === 'notifications'): ?>
+                <span class="adm-nav-badge" data-admin-notifications-unread hidden>0</span>
+              <?php endif; ?>
               <?php if ($isActive): ?>
                 <span class="sidebar-active-dot adm-sidebar-label" aria-hidden="true"></span>
               <?php endif; ?>
