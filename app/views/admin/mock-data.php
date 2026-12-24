@@ -24,7 +24,7 @@ if (!function_exists('rg_admin_nav_items')) {
             ['key' => 'notifications', 'label' => 'Notifications', 'icon' => 'bell', 'href' => '/admin/notifications.php', 'comingSoon' => null],
             ['key' => 'users', 'label' => 'Users', 'icon' => 'users', 'href' => null, 'comingSoon' => 'Users management page is not yet implemented.'],
             ['key' => 'services', 'label' => 'Services', 'icon' => 'sparkles', 'href' => null, 'comingSoon' => 'Services management page is not yet implemented.'],
-            ['key' => 'providers', 'label' => 'Providers', 'icon' => 'server', 'href' => null, 'comingSoon' => 'Providers management page is not yet implemented.'],
+            ['key' => 'providers', 'label' => 'Providers', 'icon' => 'server', 'href' => '/admin/providers.php', 'comingSoon' => null],
             ['key' => 'transactions', 'label' => 'Transactions', 'icon' => 'receipt', 'href' => null, 'comingSoon' => 'Transactions page is not yet implemented.'],
             ['key' => 'support', 'label' => 'Support', 'icon' => 'life-buoy', 'href' => null, 'comingSoon' => 'Support center page is not yet implemented.'],
             ['key' => 'reports', 'label' => 'Reports', 'icon' => 'bar-chart-3', 'href' => null, 'comingSoon' => 'Reports page is not yet implemented.'],

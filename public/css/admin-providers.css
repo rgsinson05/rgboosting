@@ -1,0 +1,694 @@
+/* Provider views use the dashboard cards, table, controls and notification panel primitives. */
+.ap-page .adm-main {
+  --dash-text-muted: #91a2ba;
+}
+
+.ap-page :is(.adm-main, .ap-dialog) :is(button, input):disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+  transform: none;
+  box-shadow: none;
+}
+
+.ap-page :is(.adm-main, .ap-dialog) button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ap-page .adm-kpi-card:hover {
+  transform: none;
+  border-color: var(--dash-border);
+  box-shadow: var(--dash-shadow), var(--dash-neu-highlight), var(--dash-neu-depth);
+}
+
+.ap-summary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ap-summary .adm-kpi-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 0.45rem;
+  padding: clamp(0.85rem, 1.5vw, 1.25rem);
+}
+
+.ap-summary .stat-icon {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+@media (min-width: 1024px) {
+  .ap-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px), (min-width: 1024px) and (max-width: 1199px) {
+  .ap-summary .adm-kpi-title {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+  }
+
+  .ap-summary .stat-icon {
+    grid-row: 2;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.ap-page .adm-status-badge svg,
+.ap-preview svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.ap-connected {
+  color: var(--dash-cyan-soft);
+  background: var(--dash-info-bg);
+  border-color: var(--dash-info-border);
+}
+
+.ap-spin {
+  animation: ap-spin 0.9s linear infinite;
+}
+
+@keyframes ap-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* List toolbar and responsive table */
+#ap-results {
+  scroll-margin-top: 6rem;
+}
+
+.ap-filters,
+.ap-meta,
+.ap-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ap-meta {
+  column-gap: 1.2rem;
+}
+
+.ap-preview {
+  font-size: 0.78rem;
+  color: var(--dash-text-secondary);
+  flex-wrap: nowrap;
+}
+
+.ap-preview svg {
+  color: var(--dash-cyan);
+}
+
+.ap-filters .adm-filter-chip {
+  justify-content: center;
+  border-radius: var(--dash-radius-sm);
+}
+
+.ap-toolbar .an-search-box {
+  max-width: none;
+}
+
+@media (min-width: 1120px) {
+  .ap-toolbar .an-search-box {
+    flex: 1 1 235px;
+    max-width: 320px;
+  }
+}
+
+.ap-table-wrap {
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  outline-offset: -2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dash-text-muted) transparent;
+}
+
+.ap-table {
+  min-width: 835px;
+}
+
+.ap-table th,
+.ap-table td {
+  padding: 0.82rem clamp(0.65rem, 1vw, 1.2rem);
+}
+
+.ap-table th {
+  font-size: 0.69rem;
+  letter-spacing: 0.055em;
+}
+
+.ap-table td {
+  color: var(--dash-text-secondary);
+  font-size: 0.82rem;
+}
+
+.ap-table :is(th, td):last-child {
+  text-align: right;
+}
+
+.ap-name {
+  overflow-wrap: anywhere;
+  color: var(--dash-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ap-amount {
+  font-family: var(--dash-font-mono);
+  font-weight: 600;
+  color: var(--dash-text);
+  white-space: nowrap;
+}
+
+.ap-manage {
+  padding-inline: 0.78rem;
+}
+
+.ap-manage svg {
+  color: var(--dash-cyan);
+}
+
+.ap-pagination .an-page-btn {
+  min-height: 38px;
+  padding-inline: 0.8rem;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .ap-table {
+    min-width: 700px;
+  }
+
+  .ap-table th,
+  .ap-table td {
+    padding-inline: 0.55rem;
+    text-wrap: balance;
+  }
+
+  .ap-table td:first-child {
+    min-width: 110px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ap-page .adm-main :is(input, select),
+  .ap-dialog input {
+    font-size: 1rem;
+    min-height: 46px;
+  }
+
+  .ap-page .an-search-clear {
+    right: 0.15rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .ap-page :is(.adm-filter-chip, .an-btn-sm, .an-page-btn) {
+    min-height: 44px;
+  }
+
+  .ap-table,
+  .ap-table tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  .ap-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  .ap-table tbody {
+    padding: 0.9rem;
+  }
+
+  .ap-table tbody tr {
+    display: grid;
+    gap: 0.68rem;
+    padding: 1rem;
+    border: 1px solid var(--dash-border);
+    border-radius: var(--dash-radius-md);
+    background: rgba(7, 11, 20, 0.56);
+  }
+
+  .ap-table tr + tr {
+    margin-top: 0.85rem;
+  }
+
+  .ap-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    border: none;
+    padding: 0;
+    text-align: right;
+    color: var(--dash-text);
+  }
+
+  .ap-table td:not(:first-child, :last-child)::before {
+    content: attr(data-label);
+    color: var(--dash-text-secondary);
+    text-align: left;
+    font-size: 0.78rem;
+  }
+
+  .ap-table .ap-name {
+    text-align: left;
+    font-size: 1rem;
+  }
+
+  .ap-manage {
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .ap-pagination {
+    align-items: center;
+  }
+}
+
+@media (max-width: 639px) {
+  .ap-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ap-filters .adm-filter-chip {
+    padding-inline: 0.35rem;
+  }
+}
+
+/* Provider details */
+.ap-back,
+.ap-tabs button,
+.ap-heading-row,
+.ap-section-row,
+.ap-countdown {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ap-back,
+.ap-tabs button {
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--dash-text-secondary);
+  transition: color 160ms var(--dash-ease);
+}
+
+.ap-back:hover,
+.ap-tabs button:hover {
+  color: var(--dash-text);
+}
+
+.ap-back svg,
+.ap-tabs svg,
+.ap-countdown svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.ap-heading-row,
+.ap-section-row,
+.ap-countdown {
+  flex-wrap: wrap;
+}
+
+.ap-heading-row {
+  gap: 0.75rem 1.1rem;
+}
+
+.ap-heading-row .ap-meta {
+  gap: 0.5rem;
+}
+
+.ap-detail-header h1 {
+  overflow-wrap: anywhere;
+}
+
+.ap-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--dash-border);
+}
+
+.ap-tabs button {
+  justify-content: center;
+  padding: 0 1rem;
+  border-bottom: 2px solid transparent;
+}
+
+.ap-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--dash-cyan);
+  color: var(--dash-cyan-soft);
+}
+
+.ap-overview-grid .adm-kpi-card {
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.ap-overview-grid .adm-kpi-top {
+  width: 100%;
+}
+
+.ap-overview-grid .adm-status-badge {
+  font-size: 0.86rem;
+}
+
+.ap-card-value {
+  font-family: var(--dash-font-display);
+  font-size: clamp(1rem, 1.5vw, 1.24rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.ap-caption {
+  font-size: 0.82rem;
+  color: var(--dash-text-secondary);
+}
+
+.ap-caption:empty {
+  display: none;
+}
+
+.ap-section {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.ap-section-row {
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.ap-countdown {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.ap-countdown svg,
+#ap-countdown {
+  color: var(--dash-cyan-soft);
+}
+
+#ap-countdown {
+  font-family: var(--dash-font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .ap-overview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .ap-overview-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 639px) {
+  .ap-tabs button {
+    flex: 1;
+    padding-inline: 0.3rem;
+  }
+
+  .ap-section-row .btn {
+    width: 100%;
+  }
+
+  .ap-overview-grid .adm-kpi-card {
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+}
+
+/* Activity timeline */
+.ap-timeline {
+  list-style: none;
+  padding: 0.25rem 1rem;
+}
+
+.ap-timeline:empty {
+  display: none;
+}
+
+.ap-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.45rem 0.85rem;
+  align-items: start;
+  padding: 1.15rem 0;
+  border-radius: var(--dash-radius-sm);
+  scroll-margin-top: 6rem;
+}
+
+.ap-event:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: calc(1.15rem + 36px);
+  bottom: -1.15rem;
+  border-left: 1px solid var(--dash-border);
+}
+
+.ap-event-body {
+  overflow-wrap: anywhere;
+}
+
+.ap-event-body .ap-meta {
+  column-gap: 0.65rem;
+  margin-bottom: 0.32rem;
+}
+
+.ap-event h3 {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.ap-event time {
+  grid-column: 2;
+  color: var(--dash-text-secondary);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#ap-load-more {
+  align-self: center;
+  margin: 0.65rem 0 1.4rem;
+}
+
+@media (min-width: 640px) {
+  .ap-activity-head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ap-timeline {
+    padding-inline: 1.35rem;
+  }
+
+  .ap-event {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .ap-event time {
+    grid-column: 3;
+  }
+}
+
+/* Dialogs share the dashboard modal layout, with native focus and dismissal. */
+body:has(.ap-dialog[open]) {
+  overflow: hidden;
+}
+
+.ap-dialog:not([open]) {
+  display: none;
+}
+
+.ap-dialog {
+  margin: auto;
+  max-width: calc(100vw - 1.75rem);
+  max-height: calc(100dvh - 1.75rem);
+  color: var(--dash-text);
+  transform: none;
+}
+
+#ap-form,
+#ap-add-result {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ap-dialog .an-modal-body,
+.ap-dialog .an-state-box {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dash-text-muted) transparent;
+}
+
+.ap-dialog::backdrop {
+  background: rgba(3, 6, 14, 0.76);
+  backdrop-filter: blur(6px);
+}
+
+.ap-dialog .an-modal-head {
+  align-items: center;
+}
+
+.ap-dialog .an-modal-body {
+  flex: 1 1 auto;
+  gap: 1rem;
+}
+
+.ap-dialog .an-state-icon {
+  color: var(--dash-success);
+  background: var(--dash-success-bg);
+  border-color: var(--dash-success-border);
+}
+
+.ap-field {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.ap-field input {
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  font-weight: 400;
+}
+
+.ap-field input::placeholder {
+  color: var(--dash-text-secondary);
+}
+
+.ap-secret {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ap-secret input {
+  padding-right: 3rem;
+  font-family: var(--dash-font-mono);
+}
+
+.ap-secret button {
+  position: absolute;
+  right: 0.22rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 38px;
+  border-radius: 8px;
+  color: var(--dash-text-secondary);
+}
+
+.ap-secret button:hover {
+  color: var(--dash-cyan);
+  background: var(--dash-info-bg);
+}
+
+.ap-secret svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ap-field input[aria-invalid="true"] {
+  border-color: var(--dash-danger);
+}
+
+.ap-field-error:empty {
+  display: none;
+}
+
+.ap-field-error {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--dash-danger);
+}
+
+.ap-message {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--dash-radius-sm);
+  font-size: 0.84rem;
+}
+
+.ap-danger,
+.ap-error {
+  color: #ff9898;
+  border: 1px solid var(--dash-danger-border);
+  background: var(--dash-danger-bg);
+}
+
+.ap-danger:hover:not(:disabled) {
+  color: #ffd4d4;
+  background: rgba(248, 113, 113, 0.2);
+  border-color: var(--dash-danger);
+}
+
+.ap-page :is(.adm-main, .ap-dialog) .btn[aria-busy="true"] {
+  opacity: 0.9;
+  cursor: progress;
+}
+
+.ap-page .btn[aria-busy="true"]::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: ap-spin 0.9s linear infinite;
+}
+
+@media (max-width: 479px) {
+  .ap-dialog .an-confirm-count-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .ap-dialog .an-modal-foot .btn {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+@media (max-height: 600px) {
+  .ap-dialog :is(.an-modal-head, .an-modal-body, .an-modal-foot) {
+    padding: 0.65rem 1rem;
+  }
+
+  .ap-dialog .an-modal-body {
+    gap: 0.75rem;
+  }
+}
