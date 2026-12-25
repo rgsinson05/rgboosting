@@ -61,8 +61,10 @@ $userCards = [
   <script src="/js/admin-users.js" defer></script>
   <?php if ($showDetails): ?>
     <script src="/js/admin-users-transactions-mock.js" defer></script>
+    <script src="/js/admin-users-activity-mock.js" defer></script>
     <script src="/js/admin-user-orders.js" defer></script>
     <script src="/js/admin-user-transactions.js" defer></script>
+    <script src="/js/admin-user-activity.js" defer></script>
   <?php endif; ?>
 </head>
 <body class="dash-page adm-page au-page">
@@ -213,6 +215,7 @@ $userCards = [
   <?php if ($showDetails): ?>
     <?php require RG_APP . '/views/admin/user-order-details-modal.php'; ?>
     <?php require RG_APP . '/views/admin/user-transaction-details-modal.php'; ?>
+    <?php require RG_APP . '/views/admin/user-activity-modals.php'; ?>
   <?php endif; ?>
 </body>
 </html>

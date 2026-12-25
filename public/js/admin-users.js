@@ -88,10 +88,13 @@
     status.value = params.get("status") || "all";
     if (!status.value) status.value = "all";
 
+    let currentPage = Math.max(1, Math.trunc(Number(params.get("page"))) || 1);
+
     function render(requestedPage = 1) {
       const { counts, items, page, pages, start, total } = source.list({
         search: search.value, status: status.value, today, page: requestedPage,
       });
+      currentPage = page;
       filters.forEach((button) => {
         const key = button.dataset.auFilter;
         button.setAttribute("aria-pressed", String(key === (today ? "today" : status.value)));
@@ -174,7 +177,10 @@
       $("au-results").focus({ preventScroll: true });
       $("au-results").scrollIntoView({ block: "start" });
     });
-    render(Math.trunc(Number(params.get("page"))) || 1);
+    if (typeof source.subscribe === "function") {
+      source.subscribe(() => render(currentPage));
+    }
+    render(currentPage);
   }
 
   function previewItem(title, subtitle, value) {
@@ -248,6 +254,16 @@
       ));
     }
     initTabs();
+    if (typeof source.subscribe === "function") {
+      source.subscribe((changedUserId) => {
+        if (changedUserId && changedUserId !== user.userId) return;
+        const latest = source.get(user.userId);
+        if (!latest) return;
+        $("au-details").querySelectorAll('[data-au-field="accountStatus"]').forEach((node) => {
+          node.replaceChildren(badge(latest.accountStatus));
+        });
+      });
+    }
     $("au-details").hidden = false;
   }
 

@@ -969,3 +969,358 @@
 .aut-modal-foot {
   justify-content: flex-end;
 }
+
+/* ==========================================================================
+   User Details -> Account Activity & Account Management Tab (scoped .aua-*)
+   ========================================================================== */
+.aua-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.aua-table-panel {
+  min-width: 0;
+}
+
+.aua-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .aua-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .aua-toolbar .aua-search-box {
+    flex: 1;
+    max-width: 440px;
+  }
+}
+
+.aua-type-filter .an-select-wrap {
+  flex: 1 0 12.5rem;
+}
+
+/* Compact 4-column table with fixed-height scroll container on ALL viewports. */
+.aua-table-wrap {
+  display: block;
+  width: 100%;
+  max-height: 410px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.aua-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.aua-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.78rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dash-text-muted);
+  background: rgba(11, 18, 34, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.aua-table tbody td {
+  padding: 0.72rem 1rem;
+  font-size: 0.83rem;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.aua-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.aua-table :is(th, td):first-child {
+  padding-left: 1.25rem;
+}
+
+.aua-table :is(th, td):last-child {
+  padding-right: 1.25rem;
+  text-align: right;
+}
+
+.aua-cell-activity {
+  white-space: nowrap;
+}
+
+.aua-cell-desc {
+  color: var(--dash-text);
+  line-height: 1.35;
+}
+
+.aua-cell-date {
+  color: var(--dash-text-secondary);
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+.aua-col-actions {
+  width: 96px;
+  white-space: nowrap;
+}
+
+.aua-table .btn-row-details {
+  min-height: 36px;
+}
+
+@media (max-width: 767px) {
+  .aua-table thead th,
+  .aua-table tbody td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .aua-table :is(th, td):first-child {
+    padding-left: 0.9rem;
+  }
+
+  .aua-table :is(th, td):last-child {
+    padding-right: 0.9rem;
+  }
+
+  .aua-table .btn-row-details {
+    min-height: 36px;
+    padding-inline: 0.65rem;
+  }
+}
+
+.aua-pagination {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Activity type badges (reuses .adm-status-badge) */
+.aua-type-badge {
+  white-space: nowrap;
+}
+
+.aua-type-login {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+}
+
+.aua-type-logout {
+  color: var(--dash-text-secondary);
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.aua-type-password_changed {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(252, 211, 77, 0.3);
+}
+
+.aua-type-profile_updated {
+  color: var(--dash-cyan-soft);
+  background: rgba(53, 216, 255, 0.14);
+  border: 1px solid rgba(53, 216, 255, 0.3);
+}
+
+.aua-type-account_suspended {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(252, 165, 165, 0.32);
+}
+
+.aua-type-account_reactivated {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(147, 197, 253, 0.3);
+}
+
+/* Divider and Account Management Section */
+.aua-section-divider {
+  border: 0;
+  border-top: 1px solid var(--dash-border);
+  margin: 0.25rem 0;
+}
+
+.aua-manage-panel {
+  min-width: 0;
+}
+
+.aua-manage-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .aua-manage-body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.aua-manage-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.aua-manage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.aua-manage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+/* Destructive / Positive action buttons matching existing dashboard tokens */
+.aua-btn-danger {
+  color: #fecaca;
+  background: var(--dash-danger-bg);
+  border: 1px solid var(--dash-danger-border);
+}
+
+.aua-btn-danger:hover:not(:disabled) {
+  color: #ffffff;
+  background: rgba(239, 68, 68, 0.26);
+  border-color: var(--dash-danger);
+  box-shadow: 0 8px 22px rgba(2, 6, 18, 0.45), 0 0 16px rgba(248, 113, 113, 0.2);
+}
+
+.aua-btn-success {
+  color: #a7f3d0;
+  background: var(--dash-success-bg);
+  border: 1px solid var(--dash-success-border);
+}
+
+.aua-btn-success:hover:not(:disabled) {
+  color: #ffffff;
+  background: rgba(52, 211, 153, 0.24);
+  border-color: var(--dash-success);
+  box-shadow: 0 8px 22px rgba(2, 6, 18, 0.45), 0 0 16px rgba(52, 211, 153, 0.2);
+}
+
+/* Activity Details & Confirmation Modals */
+.aua-modal {
+  width: min(560px, 100%);
+}
+
+.aua-confirm-modal {
+  width: min(480px, 100%);
+}
+
+.aua-details-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 520px) {
+  .aua-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.aua-kv-full {
+  grid-column: 1 / -1;
+}
+
+.aua-reason-item {
+  border-color: var(--dash-danger-border);
+  background: var(--dash-danger-bg);
+}
+
+.aua-reason-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  color: #fecaca;
+}
+
+.aua-confirm-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--dash-text-secondary);
+}
+
+.aua-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.aua-field-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--dash-text);
+}
+
+.aua-textarea {
+  width: 100%;
+  min-height: 104px;
+  padding: 0.7rem 0.85rem;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.aua-textarea[aria-invalid="true"] {
+  border-color: var(--dash-danger);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.25);
+}
+
+.aua-field-error {
+  margin: 0;
+  font-size: 0.79rem;
+  font-weight: 500;
+  color: var(--dash-danger);
+  line-height: 1.4;
+}
+
+.aua-modal-foot {
+  justify-content: flex-end;
+}
+
+.aua-modal-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+@media (max-width: 479px) {
+  .aua-manage-actions .btn,
+  .aua-modal-foot-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

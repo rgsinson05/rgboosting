@@ -6,7 +6,7 @@ $userTabs = [
     'overview' => ['Overview', 'layout-dashboard', null],
     'orders' => ['Orders', 'shopping-bag', null],
     'transactions' => ['Transactions', 'receipt', null],
-    'activity' => ['Account Activity', 'history', 4],
+    'activity' => ['Account Activity', 'history', null],
 ];
 $orderStatCards = [
     'all' => ['Total Orders', 'shopping-bag', 'adm-icon-blue'],
@@ -292,6 +292,104 @@ $accountFields = [
           </button>
         </div>
       </nav>
+    </section>
+  </div>
+
+  <div id="au-activity" class="aua-panel" role="tabpanel" aria-labelledby="au-tab-activity" tabindex="0" hidden>
+    <section class="an-panel glass-panel aua-table-panel" id="aua-results" aria-label="Account activity logs">
+      <div class="an-toolbar aua-toolbar">
+        <div class="an-search-box aua-search-box" role="search">
+          <i data-lucide="search" class="an-search-icon" aria-hidden="true"></i>
+          <label class="sr-only" for="aua-search">Search by activity type or description</label>
+          <input
+            type="search"
+            id="aua-search"
+            class="an-input an-search-input"
+            placeholder="Search activity type or description..."
+            autocomplete="off"
+          />
+          <button type="button" class="an-search-clear" id="aua-search-clear" aria-label="Clear search" hidden>
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="au-status-filter aua-type-filter">
+          <label class="adm-kpi-title" for="aua-type-filter">Activity Type</label>
+          <div class="an-select-wrap">
+            <select class="an-select" id="aua-type-filter">
+              <option value="all">All Activities</option>
+              <option value="login">Login</option>
+              <option value="logout">Logout</option>
+              <option value="password_changed">Password Changed</option>
+              <option value="profile_updated">Profile Updated</option>
+              <option value="account_suspended">Account Suspended</option>
+              <option value="account_reactivated">Account Reactivated</option>
+            </select>
+            <i data-lucide="chevron-down" class="an-select-chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-state-box" id="aua-empty" hidden>
+        <span class="an-state-icon" id="aua-empty-icon-wrap" aria-hidden="true"><i data-lucide="history"></i></span>
+        <h2 class="an-state-title" id="aua-empty-title" aria-live="polite"></h2>
+        <p class="an-state-desc" id="aua-empty-desc"></p>
+        <button type="button" class="btn btn-glass an-btn-sm" id="aua-empty-action" hidden></button>
+      </div>
+
+      <div class="adm-table-wrap aua-table-wrap" id="aua-table-wrap" hidden>
+        <table class="adm-table aua-table" aria-label="Account activity logs, newest first">
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col">Description</th>
+              <th scope="col">Date</th>
+              <th scope="col" class="aua-col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="aua-rows"></tbody>
+        </table>
+      </div>
+
+      <nav class="an-pagination au-pagination aua-pagination" id="aua-pagination" aria-label="Account activity pagination" hidden>
+        <span class="an-page-info" id="aua-range" role="status"></span>
+        <div class="an-pagination-controls" id="aua-pages">
+          <button type="button" class="an-page-btn" id="aua-prev" aria-label="Previous page">
+            <i data-lucide="chevron-left" aria-hidden="true"></i><span class="an-page-btn-label">Previous</span>
+          </button>
+          <div class="an-pagination-controls" id="aua-numbers"></div>
+          <button type="button" class="an-page-btn" id="aua-next" aria-label="Next page">
+            <span class="an-page-btn-label">Next</span><i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </section>
+
+    <hr class="aua-section-divider" aria-hidden="true" />
+
+    <section class="adm-section glass-panel au-section aua-manage-panel" aria-labelledby="aua-manage-title">
+      <div class="aua-manage-body">
+        <div class="aua-manage-copy">
+          <div class="aua-manage-head">
+            <h2 class="adm-section-title" id="aua-manage-title">Account Management</h2>
+            <span id="aua-manage-status"></span>
+          </div>
+          <p class="adm-section-subtitle" id="aua-manage-desc">
+            This customer's account is currently active with full access.
+          </p>
+        </div>
+
+        <div class="aua-manage-actions">
+          <button type="button" class="btn aua-btn-danger an-btn-sm" id="aua-suspend-btn">
+            <i data-lucide="user-x" aria-hidden="true"></i>
+            <span>Suspend Account</span>
+          </button>
+          <button type="button" class="btn aua-btn-success an-btn-sm" id="aua-reactivate-btn" hidden>
+            <i data-lucide="user-check" aria-hidden="true"></i>
+            <span>Reactivate Account</span>
+          </button>
+        </div>
+      </div>
     </section>
   </div>
 

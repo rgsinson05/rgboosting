@@ -320,12 +320,27 @@
     const passwordInput = document.getElementById("login-password");
     const submitBtn = document.getElementById("login-submit-btn");
     const banner = document.getElementById("login-banner");
+    const suspendedNotice = document.getElementById("login-suspended-notice");
+    const suspendedReasonEl = document.getElementById("login-suspended-reason");
     const idError = document.getElementById("login-identifier-error");
     const pwdError = document.getElementById("login-password-error");
 
     if (!form || !identifierInput || !passwordInput || !submitBtn) return;
 
     let isSubmitting = false;
+
+    const hideSuspendedNotice = () => {
+      if (suspendedNotice) suspendedNotice.hidden = true;
+      if (suspendedReasonEl) suspendedReasonEl.textContent = "";
+    };
+
+    const showSuspendedNotice = (reason) => {
+      N.setBanner(banner, null);
+      if (suspendedReasonEl) {
+        suspendedReasonEl.textContent = reason || "No reason provided.";
+      }
+      if (suspendedNotice) suspendedNotice.hidden = false;
+    };
 
     const checkIdentifier = () => {
       const res = V.validateIdentifier(identifierInput.value);
@@ -347,6 +362,7 @@
         checkIdentifier();
       }
       N.setBanner(banner, null);
+      hideSuspendedNotice();
     });
 
     passwordInput.addEventListener("blur", () => {
@@ -363,6 +379,8 @@
       event.preventDefault();
       if (isSubmitting) return;
 
+      hideSuspendedNotice();
+
       const idCheck = checkIdentifier();
       const pwdCheck = checkPassword();
 
@@ -371,6 +389,21 @@
         firstInvalid.focus();
         N.error("Please fix the highlighted fields before logging in.", "Login Validation");
         return;
+      }
+
+      // Frontend mock account status check (Phase 4 suspension notice preview).
+      const usersSource = window.RGAdminUsersSource;
+      if (usersSource && typeof usersSource.findByIdentifier === "function") {
+        const mockUser = usersSource.findByIdentifier(identifierInput.value.trim());
+        if (mockUser && mockUser.accountStatus === "suspended") {
+          const reason = typeof usersSource.getSuspensionReason === "function"
+            ? usersSource.getSuspensionReason(mockUser.userId)
+            : mockUser.suspensionReason;
+          showSuspendedNotice(reason);
+          passwordInput.value = "";
+          V.setFieldState(passwordInput, pwdError, "idle");
+          return;
+        }
       }
 
       isSubmitting = true;

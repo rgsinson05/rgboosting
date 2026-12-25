@@ -753,6 +753,37 @@ ol {
   margin-bottom: 0.1rem;
 }
 
+.auth-suspended-notice .auth-suspended-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.auth-suspended-notice .auth-suspended-reason-label {
+  margin-top: 0.25rem;
+}
+
+.auth-suspended-notice .auth-suspended-reason-label strong {
+  margin-bottom: 0;
+}
+
+.auth-suspended-notice .auth-suspended-reason {
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(7, 11, 20, 0.45);
+  border: 1px solid rgba(248, 113, 113, 0.24);
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.auth-suspended-notice .auth-suspended-support {
+  margin-top: 0.15rem;
+  color: #fecaca;
+}
+
 /* --------------------------------------------------------------------------
    8. FORM CONTROLS & VALIDATION STATES
    -------------------------------------------------------------------------- */

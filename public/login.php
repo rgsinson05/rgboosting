@@ -77,6 +77,7 @@ $activeForgot = $view === 'forgot';
   <!-- Modular Vanilla JavaScript (deferred, order preserved) -->
   <script src="/js/notifications.js" defer></script>
   <script src="/js/validation.js" defer></script>
+  <script src="/js/admin-users-mock.js" defer></script>
   <script src="/js/auth.js" defer></script>
 </head>
 <body>
@@ -250,6 +251,20 @@ $activeForgot = $view === 'forgot';
           </div>
 
           <div class="inline-banner" id="login-banner" role="status" aria-live="polite" hidden></div>
+
+          <div class="inline-banner is-error auth-suspended-notice" id="login-suspended-notice" role="alert" aria-live="assertive" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+            </svg>
+            <div class="auth-suspended-body">
+              <strong class="auth-suspended-title">Account Suspended</strong>
+              <p>Your account has been temporarily suspended.</p>
+              <p class="auth-suspended-reason-label"><strong>Reason for suspension:</strong></p>
+              <p class="auth-suspended-reason" id="login-suspended-reason"></p>
+              <p class="auth-suspended-support">Please contact our support team if you believe this action was made in error.</p>
+            </div>
+          </div>
 
           <form id="login-form" class="auth-form" novalidate>
             <!-- Email or Username -->
