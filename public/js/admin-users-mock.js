@@ -6,7 +6,7 @@
   const samples = [
     [856, "mika.studio", 0, 0, 5, 3, 750],
     [855, "anton_ph", 0, 0, 2, 1, 500],
-    [854, "tala.creates", 0, null, 1, 0, 155],
+    [854, "tala.creates", 0, null, 0, 0, 155],
     [853, "nico.reels", 0, 0, 3, 3, 500],
     [852, "jessa_lim", 1, 0, 6, 5, 1000],
     [851, "carlo.media", 2, 1, 4, 3, 600, "suspended"],
@@ -103,6 +103,12 @@
 
   const empty = new URLSearchParams(location.search).get("preview") === "empty";
   const users = empty ? [] : samples.map(buildUser).sort((a, b) => Date.parse(b.registrationDate) - Date.parse(a.registrationDate));
+  if (window.RGAdminUserOrdersSource && typeof window.RGAdminUserOrdersSource.init === "function") {
+    window.RGAdminUserOrdersSource.init(users);
+    for (const user of users) {
+      user.recentOrders = window.RGAdminUserOrdersSource.getByUserId(user.userId).slice(0, 5);
+    }
+  }
 
   function list({ search, status, today, page }) {
     const query = search.trim().toLowerCase();

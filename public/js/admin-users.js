@@ -12,6 +12,7 @@
     active: ["Active", "completed"],
     suspended: ["Suspended", "cancelled"],
     pending: ["Pending", "pending"],
+    processing: ["Processing", "in_progress"],
     in_progress: ["In Progress", "in_progress"],
     completed: ["Completed", "completed"],
     cancelled: ["Cancelled", "cancelled"],

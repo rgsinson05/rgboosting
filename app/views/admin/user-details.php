@@ -4,9 +4,16 @@ declare(strict_types=1);
 
 $userTabs = [
     'overview' => ['Overview', 'layout-dashboard', null],
-    'orders' => ['Orders', 'shopping-bag', 2],
+    'orders' => ['Orders', 'shopping-bag', null],
     'transactions' => ['Transactions', 'receipt', 3],
     'activity' => ['Account Activity', 'history', 4],
+];
+$orderStatCards = [
+    'all' => ['Total Orders', 'shopping-bag', 'adm-icon-blue'],
+    'completed' => ['Completed', 'check-circle-2', 'adm-icon-success'],
+    'pending' => ['Pending', 'clock', 'adm-status-icon-pending'],
+    'processing' => ['Processing', 'loader', 'adm-status-icon-in_progress'],
+    'cancelled' => ['Cancelled', 'x-circle', 'adm-status-icon-cancelled'],
 ];
 $accountFields = [
     'userId' => 'User ID',
@@ -53,7 +60,7 @@ $accountFields = [
   <div class="au-tabs" role="tablist" aria-label="User details">
     <?php foreach ($userTabs as $key => [$label, $icon, $phase]): ?>
       <button type="button" role="tab" id="au-tab-<?= rg_e($key) ?>" aria-controls="au-<?= rg_e($key) ?>"
-              aria-selected="<?= $phase === null ? 'true' : 'false' ?>" tabindex="<?= $phase === null ? '0' : '-1' ?>">
+              aria-selected="<?= $key === 'overview' ? 'true' : 'false' ?>" tabindex="<?= $key === 'overview' ? '0' : '-1' ?>">
         <i data-lucide="<?= rg_e($icon) ?>" aria-hidden="true"></i> <?= rg_e($label) ?>
       </button>
     <?php endforeach; ?>
@@ -109,6 +116,96 @@ $accountFields = [
         <p class="adm-section-subtitle">No <?= $key ?> yet.</p>
       </section>
     <?php endforeach; ?>
+  </div>
+
+  <div id="au-orders" class="auo-panel" role="tabpanel" aria-labelledby="au-tab-orders" tabindex="0" hidden>
+    <section class="auo-stats-grid" aria-label="Order status filters">
+      <?php foreach ($orderStatCards as $key => [$label, $icon, $tone]): ?>
+        <button
+          type="button"
+          class="adm-kpi-card glass-panel au-filter auo-stat-card"
+          data-auo-status="<?= rg_e($key) ?>"
+          aria-pressed="<?= $key === 'all' ? 'true' : 'false' ?>"
+        >
+          <span class="adm-kpi-title"><?= rg_e($label) ?></span>
+          <span class="adm-kpi-value" data-auo-count="<?= rg_e($key) ?>">&ndash;</span>
+          <span class="stat-icon <?= rg_e($tone) ?>" aria-hidden="true"><i data-lucide="<?= rg_e($icon) ?>"></i></span>
+        </button>
+      <?php endforeach; ?>
+    </section>
+
+    <section class="an-panel glass-panel auo-table-panel" id="auo-results" aria-label="Customer orders">
+      <div class="an-toolbar auo-toolbar">
+        <div class="an-search-box auo-search-box" role="search">
+          <i data-lucide="search" class="an-search-icon" aria-hidden="true"></i>
+          <label class="sr-only" for="auo-search">Search by Order ID or Service Name</label>
+          <input
+            type="search"
+            id="auo-search"
+            class="an-input an-search-input"
+            placeholder="Search Order ID or Service Name..."
+            autocomplete="off"
+          />
+          <button type="button" class="an-search-clear" id="auo-search-clear" aria-label="Clear search" hidden>
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="auo-loading" class="an-skeleton-list" aria-label="Loading orders" aria-busy="true" hidden>
+        <?php for ($row = 0; $row < 5; $row++): ?>
+          <div class="an-skeleton-row" aria-hidden="true">
+            <span class="an-skel an-skel-pill"></span>
+            <span class="an-skel an-skel-desc"></span>
+            <span class="an-skel an-skel-time"></span>
+          </div>
+        <?php endfor; ?>
+      </div>
+
+      <div class="an-state-box is-error" id="auo-error" role="alert" hidden>
+        <span class="an-state-icon" aria-hidden="true"><i data-lucide="alert-circle"></i></span>
+        <h2 class="an-state-title">Unable to load orders</h2>
+        <p class="an-state-desc" id="auo-error-desc">Something went wrong while loading this user's orders.</p>
+        <button type="button" class="btn btn-glass an-btn-sm" id="auo-retry">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i> Retry
+        </button>
+      </div>
+
+      <div class="an-state-box" id="auo-empty" hidden>
+        <span class="an-state-icon" id="auo-empty-icon-wrap" aria-hidden="true"><i data-lucide="shopping-bag"></i></span>
+        <h2 class="an-state-title" id="auo-empty-title" aria-live="polite"></h2>
+        <p class="an-state-desc" id="auo-empty-desc"></p>
+        <button type="button" class="btn btn-glass an-btn-sm" id="auo-empty-action" hidden></button>
+      </div>
+
+      <div class="adm-table-wrap auo-table-wrap" id="auo-table-wrap" hidden>
+        <table class="adm-table auo-table" aria-label="Customer orders, newest first">
+          <thead>
+            <tr>
+              <th scope="col">Order ID</th>
+              <th scope="col">Service</th>
+              <th scope="col">Status</th>
+              <th scope="col">Date</th>
+              <th scope="col" class="auo-col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="auo-rows"></tbody>
+        </table>
+      </div>
+
+      <nav class="an-pagination au-pagination auo-pagination" id="auo-pagination" aria-label="Customer orders pagination" hidden>
+        <span class="an-page-info" id="auo-range" role="status"></span>
+        <div class="an-pagination-controls" id="auo-pages">
+          <button type="button" class="an-page-btn" id="auo-prev" aria-label="Previous page">
+            <i data-lucide="chevron-left" aria-hidden="true"></i><span class="an-page-btn-label">Previous</span>
+          </button>
+          <div class="an-pagination-controls" id="auo-numbers"></div>
+          <button type="button" class="an-page-btn" id="auo-next" aria-label="Next page">
+            <span class="an-page-btn-label">Next</span><i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </section>
   </div>
 
   <?php foreach ($userTabs as $key => [$label, $icon, $phase]): ?>

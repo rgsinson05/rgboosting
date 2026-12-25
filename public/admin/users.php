@@ -56,8 +56,12 @@ $userCards = [
   <script src="/js/admin-notifications-store.js" defer></script>
   <script src="/js/admin-notification-details.js" defer></script>
   <script src="/js/admin-notification-bell.js" defer></script>
+  <script src="/js/admin-users-orders-mock.js" defer></script>
   <script src="/js/admin-users-mock.js" defer></script>
   <script src="/js/admin-users.js" defer></script>
+  <?php if ($showDetails): ?>
+    <script src="/js/admin-user-orders.js" defer></script>
+  <?php endif; ?>
 </head>
 <body class="dash-page adm-page au-page">
   <a class="skip-link" href="#admin-users-main">Skip to users content</a>
@@ -204,5 +208,8 @@ $userCards = [
     </div>
   </div>
   <?php require RG_APP . '/views/admin/notification-details-modal.php'; ?>
+  <?php if ($showDetails): ?>
+    <?php require RG_APP . '/views/admin/user-order-details-modal.php'; ?>
+  <?php endif; ?>
 </body>
 </html>
