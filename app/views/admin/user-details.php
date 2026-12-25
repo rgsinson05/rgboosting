@@ -5,7 +5,7 @@ declare(strict_types=1);
 $userTabs = [
     'overview' => ['Overview', 'layout-dashboard', null],
     'orders' => ['Orders', 'shopping-bag', null],
-    'transactions' => ['Transactions', 'receipt', 3],
+    'transactions' => ['Transactions', 'receipt', null],
     'activity' => ['Account Activity', 'history', 4],
 ];
 $orderStatCards = [
@@ -14,6 +14,12 @@ $orderStatCards = [
     'pending' => ['Pending', 'clock', 'adm-status-icon-pending'],
     'processing' => ['Processing', 'loader', 'adm-status-icon-in_progress'],
     'cancelled' => ['Cancelled', 'x-circle', 'adm-status-icon-cancelled'],
+];
+$transactionStatCards = [
+    'all' => ['Total Transactions', 'receipt', 'adm-icon-blue'],
+    'credits' => ['Total Credits', 'arrow-down-left', 'adm-icon-success'],
+    'debits' => ['Total Debits', 'arrow-up-right', 'stat-icon-danger'],
+    'refunds' => ['Total Refunds', 'rotate-ccw', 'adm-icon-cyan'],
 ];
 $accountFields = [
     'userId' => 'User ID',
@@ -201,6 +207,87 @@ $accountFields = [
           </button>
           <div class="an-pagination-controls" id="auo-numbers"></div>
           <button type="button" class="an-page-btn" id="auo-next" aria-label="Next page">
+            <span class="an-page-btn-label">Next</span><i data-lucide="chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </section>
+  </div>
+
+  <div id="au-transactions" class="aut-panel" role="tabpanel" aria-labelledby="au-tab-transactions" tabindex="0" hidden>
+    <section class="aut-stats-grid" aria-label="Transaction filters">
+      <?php foreach ($transactionStatCards as $key => [$label, $icon, $tone]): ?>
+        <button
+          type="button"
+          class="adm-kpi-card glass-panel au-filter aut-stat-card"
+          data-aut-filter="<?= rg_e($key) ?>"
+          aria-pressed="<?= $key === 'all' ? 'true' : 'false' ?>"
+        >
+          <span class="adm-kpi-title"><?= rg_e($label) ?></span>
+          <span class="adm-kpi-value" data-aut-stat="<?= rg_e($key) ?>">&ndash;</span>
+          <span class="stat-icon <?= rg_e($tone) ?>" aria-hidden="true"><i data-lucide="<?= rg_e($icon) ?>"></i></span>
+        </button>
+      <?php endforeach; ?>
+    </section>
+
+    <section class="an-panel glass-panel aut-table-panel" id="aut-results" aria-label="Customer transactions">
+      <div class="an-toolbar aut-toolbar">
+        <div class="an-search-box aut-search-box" role="search">
+          <i data-lucide="search" class="an-search-icon" aria-hidden="true"></i>
+          <label class="sr-only" for="aut-search">Search by Transaction ID</label>
+          <input
+            type="search"
+            id="aut-search"
+            class="an-input an-search-input"
+            placeholder="Search Transaction ID..."
+            autocomplete="off"
+          />
+          <button type="button" class="an-search-clear" id="aut-search-clear" aria-label="Clear search" hidden>
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="aut-loading" class="an-skeleton-list" aria-label="Loading transactions" aria-busy="true" hidden>
+        <?php for ($row = 0; $row < 5; $row++): ?>
+          <div class="an-skeleton-row" aria-hidden="true">
+            <span class="an-skel an-skel-pill"></span>
+            <span class="an-skel an-skel-desc"></span>
+            <span class="an-skel an-skel-time"></span>
+          </div>
+        <?php endfor; ?>
+      </div>
+
+      <div class="an-state-box" id="aut-empty" hidden>
+        <span class="an-state-icon" id="aut-empty-icon-wrap" aria-hidden="true"><i data-lucide="receipt"></i></span>
+        <h2 class="an-state-title" id="aut-empty-title" aria-live="polite"></h2>
+        <p class="an-state-desc" id="aut-empty-desc"></p>
+        <button type="button" class="btn btn-glass an-btn-sm" id="aut-empty-action" hidden></button>
+      </div>
+
+      <div class="adm-table-wrap aut-table-wrap" id="aut-table-wrap" hidden>
+        <table class="adm-table aut-table" aria-label="Customer transactions, newest first">
+          <thead>
+            <tr>
+              <th scope="col">Transaction ID</th>
+              <th scope="col">Type</th>
+              <th scope="col" class="adm-col-amount">Amount</th>
+              <th scope="col">Date</th>
+              <th scope="col" class="aut-col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="aut-rows"></tbody>
+        </table>
+      </div>
+
+      <nav class="an-pagination au-pagination aut-pagination" id="aut-pagination" aria-label="Customer transactions pagination" hidden>
+        <span class="an-page-info" id="aut-range" role="status"></span>
+        <div class="an-pagination-controls" id="aut-pages">
+          <button type="button" class="an-page-btn" id="aut-prev" aria-label="Previous page">
+            <i data-lucide="chevron-left" aria-hidden="true"></i><span class="an-page-btn-label">Previous</span>
+          </button>
+          <div class="an-pagination-controls" id="aut-numbers"></div>
+          <button type="button" class="an-page-btn" id="aut-next" aria-label="Next page">
             <span class="an-page-btn-label">Next</span><i data-lucide="chevron-right" aria-hidden="true"></i>
           </button>
         </div>

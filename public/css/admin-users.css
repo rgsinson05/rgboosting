@@ -685,3 +685,287 @@
 .auo-modal-foot {
   justify-content: flex-end;
 }
+
+/* ==========================================================================
+   User Details -> Transactions Tab (scoped .aut-*, mirrors .auo-* patterns)
+   ========================================================================== */
+.aut-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.aut-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.78rem;
+}
+
+@media (min-width: 1080px) {
+  .aut-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+}
+
+.aut-stat-card {
+  cursor: pointer;
+}
+
+.aut-stat-card .stat-icon {
+  flex-shrink: 0;
+}
+
+.aut-stat-card .adm-kpi-value {
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 540px), (min-width: 1080px) and (max-width: 1280px) {
+  .aut-stat-card .adm-kpi-title {
+    grid-column: 1 / -1;
+    font-size: 0.79rem;
+  }
+
+  .aut-stat-card .stat-icon {
+    grid-row: 2;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.aut-table-panel {
+  min-width: 0;
+}
+
+.aut-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.aut-search-box {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Compact table with fixed-height scroll container on ALL viewports (no mobile card conversion). */
+.aut-table-wrap {
+  display: block;
+  width: 100%;
+  max-height: 410px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.aut-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.aut-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.78rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dash-text-muted);
+  background: rgba(11, 18, 34, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.aut-table tbody td {
+  padding: 0.72rem 1rem;
+  font-size: 0.83rem;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.aut-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.aut-table :is(th, td):first-child {
+  padding-left: 1.25rem;
+}
+
+.aut-table :is(th, td):last-child {
+  padding-right: 1.25rem;
+  text-align: right;
+}
+
+.aut-cell-amount {
+  font-family: var(--dash-font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.aut-amount-credit {
+  color: var(--dash-success);
+}
+
+.aut-amount-debit {
+  color: var(--dash-danger);
+}
+
+.aut-cell-date {
+  color: var(--dash-text-secondary);
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+.aut-col-actions {
+  width: 96px;
+  white-space: nowrap;
+}
+
+.aut-table .btn-row-details {
+  min-height: 36px;
+}
+
+@media (max-width: 767px) {
+  .aut-table thead th,
+  .aut-table tbody td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .aut-table :is(th, td):first-child {
+    padding-left: 0.9rem;
+  }
+
+  .aut-table :is(th, td):last-child {
+    padding-right: 0.9rem;
+  }
+
+  .aut-table .btn-row-details {
+    min-height: 36px;
+    padding-inline: 0.65rem;
+  }
+}
+
+.aut-pagination {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Transaction type badges (consistent with .adm-status-badge) */
+.aut-type-badge {
+  white-space: nowrap;
+}
+
+.aut-type-deposit {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+}
+
+.aut-type-order_payment {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+}
+
+.aut-type-refund {
+  color: var(--dash-cyan-soft);
+  background: rgba(53, 216, 255, 0.14);
+  border: 1px solid rgba(53, 216, 255, 0.3);
+}
+
+.aut-type-admin_credit {
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(216, 180, 254, 0.3);
+}
+
+.aut-type-admin_debit {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(252, 165, 165, 0.3);
+}
+
+/* Transaction Details Modal (extends .an-modal, matches Orders modal) */
+.aut-modal {
+  width: min(640px, 100%);
+}
+
+.aut-modal-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.1rem;
+}
+
+.aut-mono {
+  font-family: var(--dash-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.aut-modal-section-first {
+  padding-top: 0;
+  border-top: none;
+}
+
+.aut-kv-full {
+  grid-column: 1 / -1;
+}
+
+.aut-dm-amount {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+/* GCash-inspired payment method display (Lucide wallet icon inside blue container) */
+.aut-pm-gcash {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.aut-pm-gcash-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #007dff 0%, #0057e7 100%);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 125, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.aut-pm-gcash-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.aut-pm-gcash-label {
+  font-weight: 600;
+  color: var(--dash-text);
+  letter-spacing: 0.01em;
+}
+
+.aut-pm-none {
+  color: var(--dash-text-muted);
+}
+
+.aut-modal-foot {
+  justify-content: flex-end;
+}
