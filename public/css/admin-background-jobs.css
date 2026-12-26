@@ -1,0 +1,974 @@
+/* ==========================================================================
+   RG BOOSTING — ADMIN BACKGROUND JOBS MONITOR
+   Scoped styles (.abj-*) reusing existing --dash-*, --adm-*, .glass-panel,
+   .adm-kpi-*, .adm-table, .an-panel, .an-select, .an-state-box, and .an-modal
+   design tokens and components.
+   ========================================================================== */
+
+.abj-page .adm-main {
+  --dash-text-muted: #91a2ba;
+}
+
+.abj-mono {
+  font-family: var(--dash-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.abj-num-success {
+  color: var(--dash-success);
+}
+
+.abj-num-failed {
+  color: var(--dash-danger);
+}
+
+.abj-preview-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--dash-text-secondary);
+  white-space: nowrap;
+}
+
+.abj-preview-note svg {
+  width: 14px;
+  height: 14px;
+  color: var(--dash-cyan);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   1. COLLAPSIBLE "HOW BACKGROUND JOBS WORK" GUIDE
+   -------------------------------------------------------------------------- */
+.abj-guide {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.abj-guide-toggle {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.9rem 1.15rem;
+  text-align: left;
+  color: var(--dash-text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background 160ms var(--dash-ease);
+}
+
+.abj-guide-toggle:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.abj-guide-toggle:focus-visible {
+  outline: 2px solid var(--dash-cyan);
+  outline-offset: -2px;
+}
+
+.abj-guide-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.abj-guide-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  color: var(--dash-cyan);
+  background: var(--dash-info-bg);
+  border: 1px solid var(--dash-info-border);
+  flex-shrink: 0;
+}
+
+.abj-guide-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.abj-guide-heading-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.abj-guide-title {
+  font-family: var(--dash-font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--dash-text);
+}
+
+.abj-guide-subtitle {
+  font-size: 0.78rem;
+  color: var(--dash-text-secondary);
+}
+
+.abj-guide-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--dash-text-secondary);
+  flex-shrink: 0;
+  transition: transform 200ms var(--dash-ease);
+}
+
+.abj-guide-toggle[aria-expanded="true"] .abj-guide-chevron {
+  transform: rotate(180deg);
+}
+
+.abj-guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0 1.15rem 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.abj-guide-body[hidden] {
+  display: none;
+}
+
+.abj-guide-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding-top: 1rem;
+}
+
+@media (min-width: 640px) {
+  .abj-guide-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .abj-guide-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.abj-guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 13px;
+  background: rgba(7, 11, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.abj-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  font-family: var(--dash-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--dash-cyan-soft);
+  background: rgba(23, 105, 255, 0.22);
+  border: 1px solid rgba(53, 216, 255, 0.34);
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+
+.abj-step-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--dash-text);
+  margin-bottom: 0.2rem;
+}
+
+.abj-step-desc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--dash-text-secondary);
+}
+
+.abj-guide-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #fde68a;
+  background: var(--dash-warning-bg);
+  border: 1px solid var(--dash-warning-border);
+}
+
+.abj-guide-warning svg {
+  width: 17px;
+  height: 17px;
+  color: var(--dash-warning);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. OVERVIEW CARDS (Desktop: 4 columns | Mobile: 2 columns)
+   -------------------------------------------------------------------------- */
+.abj-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .abj-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+.abj-kpi-card {
+  padding: clamp(0.95rem, 1.8vw, 1.25rem);
+  gap: 0.55rem;
+}
+
+.abj-kpi-card:hover {
+  transform: none;
+  border-color: var(--dash-border);
+  box-shadow: var(--dash-shadow), var(--dash-neu-highlight), var(--dash-neu-depth);
+}
+
+.abj-kpi-card .stat-icon {
+  flex-shrink: 0;
+}
+
+.abj-kpi-value-time {
+  font-family: var(--dash-font-mono);
+  font-size: clamp(0.92rem, 1.35vw, 1.08rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.stat-icon-warning {
+  background: var(--dash-warning-bg);
+  border-color: var(--dash-warning-border);
+  color: var(--dash-warning);
+}
+
+.stat-icon-danger {
+  background: var(--dash-danger-bg);
+  border-color: var(--dash-danger-border);
+  color: var(--dash-danger);
+}
+
+/* --------------------------------------------------------------------------
+   3. STATUS & RESULT BADGES (Job Health vs Execution Result kept distinct)
+   -------------------------------------------------------------------------- */
+.abj-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 9999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.abj-badge svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* 4 Job Health Statuses */
+.abj-health-healthy {
+  color: var(--dash-success);
+  background: var(--dash-success-bg);
+  border-color: var(--dash-success-border);
+}
+
+.abj-health-attention {
+  color: var(--dash-warning);
+  background: var(--dash-warning-bg);
+  border-color: var(--dash-warning-border);
+}
+
+.abj-health-failing {
+  color: var(--dash-danger);
+  background: var(--dash-danger-bg);
+  border-color: var(--dash-danger-border);
+}
+
+.abj-health-never {
+  color: var(--adm-pending);
+  background: var(--adm-pending-bg);
+  border-color: var(--adm-pending-border);
+}
+
+/* 3 Execution Outcomes */
+.abj-result-completed {
+  color: var(--dash-success);
+  background: var(--dash-success-bg);
+  border-color: var(--dash-success-border);
+}
+
+.abj-result-partial {
+  color: var(--dash-warning);
+  background: var(--dash-warning-bg);
+  border-color: var(--dash-warning-border);
+}
+
+.abj-result-failed {
+  color: var(--dash-danger);
+  background: var(--dash-danger-bg);
+  border-color: var(--dash-danger-border);
+}
+
+/* --------------------------------------------------------------------------
+   4. SHARED PANELS, HEADERS, TOOLBAR & FILTER CONTROLS
+   -------------------------------------------------------------------------- */
+.abj-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 1.1rem 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.abj-panel-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.abj-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(7, 11, 20, 0.34);
+}
+
+@media (min-width: 1180px) {
+  .abj-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.abj-search-box {
+  max-width: none;
+}
+
+@media (min-width: 1180px) {
+  .abj-search-box {
+    flex: 1 1 280px;
+    max-width: 340px;
+  }
+}
+
+.abj-filters-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+@media (min-width: 560px) {
+  .abj-filters-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .abj-filters-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+}
+
+.abj-filters-row .an-select-wrap,
+.abj-filters-row .an-select {
+  width: 100%;
+}
+
+@media (min-width: 1180px) {
+  .abj-filters-row .an-select-wrap {
+    width: auto;
+    min-width: 148px;
+  }
+}
+
+.abj-custom-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  padding: 0.8rem 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(7, 11, 20, 0.45);
+}
+
+.abj-custom-dates[hidden] {
+  display: none;
+}
+
+.abj-date-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--dash-text-secondary);
+  min-width: 165px;
+  flex: 1 1 165px;
+}
+
+@media (min-width: 640px) {
+  .abj-date-label {
+    flex: 0 0 185px;
+  }
+}
+
+.abj-date-error {
+  font-size: 0.78rem;
+  color: var(--dash-danger);
+  flex-basis: 100%;
+}
+
+@media (max-width: 767px) {
+  .abj-page .adm-main :is(input, select, .an-clear-btn, .an-btn-sm, .an-page-btn) {
+    min-height: 44px;
+  }
+
+  .abj-page .adm-main :is(input, select) {
+    font-size: 0.95rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. DESKTOP TABLES & MOBILE COMPACT CARDS
+   -------------------------------------------------------------------------- */
+.abj-table-wrap {
+  display: none;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.abj-mobile-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.95rem;
+}
+
+.abj-mobile-cards[hidden],
+.abj-table-wrap[hidden] {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .abj-table-wrap:not([hidden]) {
+    display: block;
+  }
+
+  .abj-mobile-cards {
+    display: none;
+  }
+}
+
+.abj-table {
+  min-width: 780px;
+}
+
+.abj-jobs-table {
+  min-width: 900px;
+}
+
+.abj-table th,
+.abj-table td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+}
+
+.abj-table td {
+  font-size: 0.83rem;
+  color: var(--dash-text-secondary);
+}
+
+.abj-col-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.abj-col-action {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.abj-job-name-cell {
+  color: var(--dash-text);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.abj-job-type-hint {
+  display: block;
+  margin-top: 0.16rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--dash-text-muted);
+}
+
+.abj-job-desc-cell {
+  max-width: 290px;
+  line-height: 1.42;
+}
+
+.abj-schedule-muted {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  color: var(--dash-text-muted);
+}
+
+.abj-clickable-row {
+  cursor: pointer;
+}
+
+.abj-clickable-row:hover {
+  background: rgba(23, 105, 255, 0.08);
+}
+
+.abj-id-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dash-cyan-soft);
+  font-family: var(--dash-font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.abj-id-btn:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.abj-id-btn:focus-visible {
+  outline: 2px solid var(--dash-cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.abj-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.abj-action-link svg {
+  width: 14px;
+  height: 14px;
+  color: var(--dash-cyan);
+}
+
+/* Mobile Compact Cards */
+.abj-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  background: rgba(7, 11, 20, 0.58);
+  border: 1px solid var(--dash-border);
+  box-shadow: var(--dash-neu-highlight);
+}
+
+.abj-card-interactive {
+  cursor: pointer;
+  transition: border-color 160ms var(--dash-ease), background 160ms var(--dash-ease);
+}
+
+.abj-card-interactive:hover {
+  border-color: var(--dash-border-hover);
+  background: rgba(15, 25, 46, 0.72);
+}
+
+.abj-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.45rem 0.6rem;
+}
+
+.abj-card-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--dash-text);
+  line-height: 1.3;
+}
+
+.abj-card-desc {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--dash-text-secondary);
+}
+
+.abj-card-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.7rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.abj-card-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.abj-card-k {
+  font-family: var(--dash-font-mono);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dash-text-muted);
+}
+
+.abj-card-v {
+  font-size: 0.78rem;
+  color: var(--dash-text);
+  overflow-wrap: anywhere;
+}
+
+.abj-card-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.abj-card-action-btn {
+  width: 100%;
+  margin-top: 0.15rem;
+}
+
+/* Pagination */
+.abj-pagination {
+  padding: 0.85rem 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.abj-pagination[hidden] {
+  display: none;
+}
+
+.abj-page-num.is-active {
+  color: #fff;
+  background: rgba(23, 105, 255, 0.28);
+  border-color: rgba(53, 216, 255, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   6. DEDICATED FULL-PAGE JOB DETAILS VIEW
+   -------------------------------------------------------------------------- */
+.abj-details-nav {
+  align-items: center;
+}
+
+.abj-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--dash-text-secondary);
+  text-decoration: none;
+  transition: color 160ms var(--dash-ease);
+}
+
+.abj-back:hover {
+  color: var(--dash-text);
+}
+
+.abj-back:focus-visible {
+  outline: 2px solid var(--dash-cyan);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.abj-back svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.abj-details-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.abj-details-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.1rem;
+}
+
+.abj-section-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border-radius: 20px;
+}
+
+.abj-section-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.7rem 1rem;
+}
+
+.abj-info-grid,
+.abj-last-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .abj-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .abj-last-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .abj-info-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .abj-last-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.abj-kv-span-full {
+  grid-column: 1 / -1;
+}
+
+.abj-kv-normal {
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--dash-text-secondary);
+}
+
+.abj-kv-badge {
+  display: flex;
+  align-items: center;
+}
+
+.abj-context-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.92rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--dash-text-secondary);
+  background: rgba(23, 105, 255, 0.08);
+  border: 1px solid rgba(53, 216, 255, 0.22);
+}
+
+.abj-context-note svg {
+  width: 16px;
+  height: 16px;
+  color: var(--dash-cyan);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.abj-error-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.82rem 0.98rem;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: #fecaca;
+  background: var(--dash-danger-bg);
+  border: 1px solid var(--dash-danger-border);
+}
+
+.abj-error-callout svg {
+  width: 17px;
+  height: 17px;
+  color: var(--dash-danger);
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+}
+
+.abj-error-callout-title {
+  display: block;
+  font-family: var(--dash-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fca5a5;
+  margin-bottom: 0.16rem;
+}
+
+.abj-compact-empty {
+  padding: 2rem 1.25rem;
+}
+
+.abj-icon-calm {
+  color: var(--dash-success);
+  background: var(--dash-success-bg);
+  border-color: var(--dash-success-border);
+}
+
+.abj-pill-danger {
+  color: #fca5a5;
+  background: var(--dash-danger-bg);
+  border-color: var(--dash-danger-border);
+}
+
+.abj-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* Recent Errors List */
+.abj-errors-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.abj-errors-list[hidden] {
+  display: none;
+}
+
+.abj-error-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.abj-error-item:last-child {
+  border-bottom: 0;
+}
+
+.abj-error-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.abj-error-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.abj-error-item-time {
+  font-size: 0.76rem;
+  color: var(--dash-text-muted);
+}
+
+.abj-error-item-msg {
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: #fecaca;
+}
+
+.abj-error-item-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  color: var(--dash-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   7. EXECUTION DETAILS MODAL
+   -------------------------------------------------------------------------- */
+.abj-em-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.abj-em-num {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.abj-modal-outcome-note {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--dash-text-secondary);
+}
+
+.abj-error-heading svg {
+  color: var(--dash-danger);
+}
+
+body.abj-modal-open {
+  overflow: hidden;
+}
