@@ -24,7 +24,6 @@ foreach ($notifications as $notif) {
       <span class="brand-logo-rg">RG</span>
       <span class="brand-logo-text">BOOSTING</span>
     </a>
-    <span class="navbar-mobile-title"><?= rg_e($navbarPageTitle) ?></span>
 
     <!-- Desktop Page Title (>= 768px) -->
     <div class="navbar-title-wrap">
