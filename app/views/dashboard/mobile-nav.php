@@ -10,11 +10,11 @@ declare(strict_types=1);
 $activeNavKey = isset($activeNavKey) && is_string($activeNavKey) ? $activeNavKey : 'dashboard';
 
 $mobileNavItems = [
-    ['key' => 'dashboard', 'label' => 'Home', 'icon' => 'home', 'href' => '/dashboard.php', 'comingSoon' => null, 'sheet' => null],
-    ['key' => 'new-order', 'label' => 'New Order', 'icon' => 'plus-circle', 'href' => '/new-order.php', 'comingSoon' => null, 'sheet' => null],
-    ['key' => 'orders', 'label' => 'Orders', 'icon' => 'shopping-bag', 'href' => '/orders.php', 'comingSoon' => null, 'sheet' => null],
-    ['key' => 'funds', 'label' => 'Funds', 'icon' => 'wallet', 'href' => null, 'comingSoon' => null, 'sheet' => 'funds-sheet'],
-    ['key' => 'more', 'label' => 'More', 'icon' => 'more-horizontal', 'href' => null, 'comingSoon' => null, 'sheet' => 'more-sheet'],
+    ['key' => 'dashboard', 'label' => 'Home', 'icon' => 'home', 'href' => '/dashboard.php', 'comingSoon' => null, 'sheet' => null, 'isFab' => false],
+    ['key' => 'orders', 'label' => 'Orders', 'icon' => 'shopping-bag', 'href' => '/orders.php', 'comingSoon' => null, 'sheet' => null, 'isFab' => false],
+    ['key' => 'new-order', 'label' => 'New Order', 'icon' => 'plus', 'href' => '/new-order.php', 'comingSoon' => null, 'sheet' => null, 'isFab' => true],
+    ['key' => 'funds', 'label' => 'Funds', 'icon' => 'wallet', 'href' => null, 'comingSoon' => null, 'sheet' => 'funds-sheet', 'isFab' => false],
+    ['key' => 'more', 'label' => 'More', 'icon' => 'more-horizontal', 'href' => null, 'comingSoon' => null, 'sheet' => 'more-sheet', 'isFab' => false],
 ];
 
 $fundsSheetItems = [
@@ -193,14 +193,52 @@ $mobileBalanceFormatted = isset($balance['formatted']) ? (string) $balance['form
   </div>
 </section>
 
-<nav class="mobile-bottom-nav glass-surface" id="mobile-bottom-nav" aria-label="Mobile Navigation">
+<nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Navigation">
+  <div class="mobile-nav-surface" aria-hidden="true"></div>
+  <div class="mobile-nav-border" aria-hidden="true">
+    <span class="mobile-nav-border-left"></span>
+    <svg
+      class="mobile-nav-notch-svg"
+      width="100"
+      height="68"
+      viewBox="0 0 100 68"
+      fill="none"
+      focusable="false"
+      aria-hidden="true"
+    >
+      <path
+        d="M 0 0.5 L 4.09 0.5 A 13.5 13.5 0 0 1 17.00 10.06 A 34.5 34.5 0 0 0 83.00 10.06 A 13.5 13.5 0 0 1 95.91 0.5 L 100 0.5"
+        stroke="currentColor"
+        stroke-width="1"
+      />
+      <line x1="0" y1="67.5" x2="100" y2="67.5" stroke="currentColor" stroke-width="1" />
+    </svg>
+    <span class="mobile-nav-border-right"></span>
+  </div>
   <?php foreach ($mobileNavItems as $item): ?>
     <?php
       $isActive = $item['key'] === $activeNavKey
           || ($item['key'] === 'funds' && in_array($activeNavKey, ['add-funds', 'transactions'], true))
           || ($item['key'] === 'more' && in_array($activeNavKey, ['services', 'support', 'account', 'settings'], true));
     ?>
-    <?php if ($item['href'] !== null): ?>
+    <?php if (!empty($item['isFab'])): ?>
+      <div class="mobile-nav-fab-slot">
+        <a
+          href="<?= rg_e($item['href']) ?>"
+          class="mobile-nav-fab<?= $isActive ? ' is-active' : '' ?>"
+          data-nav-key="<?= rg_e($item['key']) ?>"
+          data-nav-label="<?= rg_e($item['label']) ?>"
+          data-tooltip="Create New Order"
+          aria-label="Create New Order"
+          title="Create New Order"
+          <?= $isActive ? 'aria-current="page"' : '' ?>
+        >
+          <span class="mobile-nav-fab-circle" aria-hidden="true">
+            <i data-lucide="<?= rg_e($item['icon']) ?>"></i>
+          </span>
+        </a>
+      </div>
+    <?php elseif ($item['href'] !== null): ?>
       <a
         href="<?= rg_e($item['href']) ?>"
         class="mobile-nav-btn<?= $isActive ? ' is-active' : '' ?>"

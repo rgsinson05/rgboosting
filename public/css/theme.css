@@ -253,6 +253,11 @@ html.rg-theme-transitioning .stat-card,
 html.rg-theme-transitioning .btn,
 html.rg-theme-transitioning .sidebar-link,
 html.rg-theme-transitioning .nav-link,
+html.rg-theme-transitioning .mobile-bottom-nav,
+html.rg-theme-transitioning .mobile-nav-surface,
+html.rg-theme-transitioning .mobile-nav-border,
+html.rg-theme-transitioning .mobile-nav-border-left,
+html.rg-theme-transitioning .mobile-nav-border-right,
 html.rg-theme-transitioning .mobile-nav-btn,
 html.rg-theme-transitioning .form-input,
 html.rg-theme-transitioning .orders-search-input,
@@ -1476,22 +1481,26 @@ html[data-theme="light"] .dropdown-menu-danger:hover {
   color: #991B1B;
 }
 
-/* Mobile Bottom Navigation (White Frosted — matches Dark Mode geometry) */
+/* Mobile Bottom Navigation — Hybrid Glass (Light Mode; matches Dark Mode notch geometry) */
 html[data-theme="light"] .mobile-bottom-nav {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-color: rgba(0, 102, 255, 0.10);
-  box-shadow: 0 12px 36px rgba(0, 102, 255, 0.14);
+  --mobile-nav-surface-bg: rgba(255, 255, 255, 0.90);
+  --mobile-nav-border: rgba(0, 102, 255, 0.10);
+  --mobile-nav-shadow:
+    drop-shadow(0 8px 20px rgba(0, 15, 50, 0.15))
+    drop-shadow(0 2px 8px rgba(0, 102, 255, 0.10));
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 html[data-theme="light"] .mobile-nav-btn {
   color: #64748B;
+  background: transparent;
 }
 
 html[data-theme="light"] .mobile-nav-btn.is-active {
   color: #0066FF;
-  background: linear-gradient(135deg, rgba(0, 102, 255, 0.12) 0%, rgba(19, 185, 232, 0.10) 100%);
+  background: rgba(0, 102, 255, 0.10);
   box-shadow: none;
 }
 
@@ -1500,7 +1509,7 @@ html[data-theme="light"] .mobile-nav-btn.is-active .mobile-nav-icon {
 }
 
 html[data-theme="light"] .mobile-nav-btn.is-active::after {
-  background: var(--rg-light-btn-gradient);
+  background: #0066FF;
   box-shadow: none;
 }
 
@@ -1512,6 +1521,10 @@ html[data-theme="light"] .mobile-nav-btn[aria-expanded="true"]:not(.is-active) {
 
 html[data-theme="light"] .mobile-nav-btn[aria-expanded="true"]:not(.is-active) .mobile-nav-icon {
   color: #0066FF;
+}
+
+html[data-theme="light"] .mobile-nav-fab:focus-visible .mobile-nav-fab-circle {
+  outline-color: #0066FF;
 }
 
 /* Mobile Action Sheets (Funds & More) */
