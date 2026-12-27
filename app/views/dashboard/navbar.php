@@ -24,6 +24,7 @@ foreach ($notifications as $notif) {
       <span class="brand-logo-rg">RG</span>
       <span class="brand-logo-text">BOOSTING</span>
     </a>
+    <span class="navbar-mobile-title"><?= rg_e($navbarPageTitle) ?></span>
 
     <!-- Desktop Page Title (>= 768px) -->
     <div class="navbar-title-wrap">
@@ -46,6 +47,12 @@ foreach ($notifications as $notif) {
       <span class="balance-pill-label">Balance</span>
       <span class="balance-pill-value"><?= rg_e($balance['formatted']) ?></span>
     </a>
+
+    <!-- Theme Toggle (Right-side order: Theme Toggle -> Notification Bell -> Avatar) -->
+    <?php
+      $themeToggleId = 'dash-theme-toggle';
+      require RG_APP . '/views/theme/toggle.php';
+    ?>
 
     <!-- Notification Bell + Dropdown -->
     <div class="nav-dropdown-wrap" id="notif-dropdown-wrap">

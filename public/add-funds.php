@@ -46,6 +46,7 @@ $navbarPageTitle = 'Add Funds';
   <title>Add Funds | RG Boosting</title>
   <meta name="description" content="Top up your RG Boosting wallet via GCash and view your recent completed transactions." />
   <meta name="theme-color" content="#070B14" />
+  <?php require RG_APP . '/views/theme/head-init.php'; ?>
   <meta name="csrf-token" content="<?= rg_e($csrfToken) ?>" />
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
 
@@ -57,8 +58,10 @@ $navbarPageTitle = 'Add Funds';
   />
   <link rel="stylesheet" href="/css/dashboard.css" />
   <link rel="stylesheet" href="/css/add-funds.css" />
+  <link rel="stylesheet" href="/css/theme.css" />
 
   <script src="/assets/vendor/lucide.min.js" defer></script>
+  <script src="/js/theme.js" defer></script>
   <script src="/js/notifications.js" defer></script>
   <script src="/js/dashboard.js" defer></script>
   <script src="/js/add-funds.js" defer></script>

@@ -92,6 +92,7 @@ $clientPayload = [
   <title>My Orders | RG Boosting</title>
   <meta name="description" content="Track, search, and inspect all your RG Boosting orders in one place." />
   <meta name="theme-color" content="#070B14" />
+  <?php require RG_APP . '/views/theme/head-init.php'; ?>
   <meta name="csrf-token" content="<?= rg_e($csrfToken) ?>" />
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
 
@@ -103,6 +104,7 @@ $clientPayload = [
   />
   <link rel="stylesheet" href="/css/dashboard.css" />
   <link rel="stylesheet" href="/css/orders.css" />
+  <link rel="stylesheet" href="/css/theme.css" />
 
   <script nonce="<?= rg_e(rg_csp_nonce()) ?>">
     window.RG_ORDERS_DATA = <?= json_encode(
@@ -111,6 +113,7 @@ $clientPayload = [
     ) ?>;
   </script>
   <script src="/assets/vendor/lucide.min.js" defer></script>
+  <script src="/js/theme.js" defer></script>
   <script src="/js/notifications.js" defer></script>
   <script src="/js/dashboard.js" defer></script>
   <script src="/js/orders.js" defer></script>

@@ -36,6 +36,7 @@ $activeForgot = $view === 'forgot';
     content="Sign in, create an account, or recover your password on RG Boosting — your cheap and fast SMM panel for Pinoys."
   />
   <meta name="theme-color" content="#070B14" />
+  <?php require RG_APP . '/views/theme/head-init.php'; ?>
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="website" />
@@ -73,8 +74,11 @@ $activeForgot = $view === 'forgot';
   <!-- Authentication Stylesheets -->
   <link rel="stylesheet" href="/css/auth.css" />
   <link rel="stylesheet" href="/css/responsive.css" />
+  <!-- Global Theme System (Toggle + Light Mode) -->
+  <link rel="stylesheet" href="/css/theme.css" />
 
   <!-- Modular Vanilla JavaScript (deferred, order preserved) -->
+  <script src="/js/theme.js" defer></script>
   <script src="/js/notifications.js" defer></script>
   <script src="/js/validation.js" defer></script>
   <script src="/js/admin-users-mock.js" defer></script>
@@ -105,19 +109,11 @@ $activeForgot = $view === 'forgot';
       </a>
 
       <div class="auth-header-right">
-        <span class="preview-chip" title="Protected by secure sessions and CSRF tokens">
-          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>Secure Account Access</span>
-        </span>
-        <a href="/index.php" class="back-home-link">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m15 18-6-6 6-6"></path>
-          </svg>
-          <span>Back to Home</span>
-        </a>
+        <?php
+          $themeToggleId = 'auth-theme-toggle';
+          $themeToggleClass = 'rg-tooltip-end';
+          require RG_APP . '/views/theme/toggle.php';
+        ?>
       </div>
     </div>
   </header>

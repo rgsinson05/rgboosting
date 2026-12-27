@@ -24,6 +24,24 @@ $sendRouterHeaders = static function (): void {
     header('Content-Type: text/plain; charset=utf-8');
 };
 
+$renderHtmlError = static function (int $status, string $plainFallback, string $path): void {
+    $accept = (string) ($_SERVER['HTTP_ACCEPT'] ?? '');
+    $isApi = str_starts_with($path, '/api/');
+    if (!$isApi && str_contains($accept, 'text/html')) {
+        $errorFile = __DIR__ . DIRECTORY_SEPARATOR . $status . '.php';
+        if (is_file($errorFile)) {
+            require $errorFile;
+            return;
+        }
+    }
+    http_response_code($status);
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Content-Type: text/plain; charset=utf-8');
+    echo $plainFallback;
+};
+
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $path = is_string($path) ? rawurldecode($path) : '/';
 
@@ -42,25 +60,19 @@ if (
     || preg_match('#/(SETUP|README|AGENTS)\.md$#i', $path)
     || preg_match('/\.(sql|log|ini|env|bak|md)$/i', $path)
 ) {
-    http_response_code(403);
-    $sendRouterHeaders();
-    echo 'Forbidden';
+    $renderHtmlError(403, 'Forbidden', $path);
     return true;
 }
 
 // Never expose the router script itself or private API include files.
 if ($path === '/router.php' || preg_match('#^/api/_#i', $path)) {
-    http_response_code(404);
-    $sendRouterHeaders();
-    echo '404 Not Found';
+    $renderHtmlError(404, '404 Not Found', $path);
     return true;
 }
 
 $publicRoot = realpath(__DIR__);
 if ($publicRoot === false) {
-    http_response_code(500);
-    $sendRouterHeaders();
-    echo 'Internal Server Error';
+    $renderHtmlError(500, 'Internal Server Error', $path);
     return true;
 }
 
@@ -77,7 +89,5 @@ if (
     return false; // Let the built-in server handle PHP/static files normally.
 }
 
-http_response_code(404);
-$sendRouterHeaders();
-echo '404 Not Found';
+$renderHtmlError(404, '404 Not Found', $path);
 return true;

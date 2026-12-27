@@ -18,6 +18,7 @@ $isAuthenticated = $ctx['user'] !== null;
     content="Discover RG Boosting, an affordable SMM panel for Pinoys. Explore social media services and get started with a simple ordering experience."
   />
   <meta name="theme-color" content="#070A12" />
+  <?php require RG_APP . '/views/theme/head-init.php'; ?>
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="website" />
@@ -41,9 +42,13 @@ $isAuthenticated = $ctx['user'] !== null;
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="/css/style.css" />
+  <!-- Global Theme System (Toggle + Light Mode) -->
+  <link rel="stylesheet" href="/css/theme.css" />
 
   <!-- Lucide Icons (self-hosted, ISC license) -->
   <script src="/assets/vendor/lucide.min.js" defer></script>
+  <!-- Global Theme System -->
+  <script src="/js/theme.js" defer></script>
   <!-- Main Application Script -->
   <script src="/js/script.js" defer></script>
 </head>
@@ -75,6 +80,10 @@ $isAuthenticated = $ctx['user'] !== null;
         </ul>
 
         <div class="nav-actions">
+          <?php
+            $themeToggleId = 'theme-toggle-desktop';
+            require RG_APP . '/views/theme/toggle.php';
+          ?>
           <?php if ($isAuthenticated): ?>
             <a href="/dashboard.php" class="btn btn-ghost nav-login-btn">Dashboard</a>
             <form action="/api/auth/logout.php" method="post" class="nav-logout-form">
@@ -88,18 +97,24 @@ $isAuthenticated = $ctx['user'] !== null;
         </div>
       </div>
 
-      <!-- Mobile Menu Toggle -->
-      <button
-        type="button"
-        class="mobile-menu-toggle"
-        id="mobile-menu-toggle"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="mobile-nav-drawer"
-      >
-        <i data-lucide="menu" class="icon-menu" aria-hidden="true"></i>
-        <i data-lucide="x" class="icon-close" aria-hidden="true"></i>
-      </button>
+      <!-- Mobile Theme Toggle & Menu Toggle -->
+      <div class="nav-mobile-actions">
+        <?php
+          $themeToggleId = 'theme-toggle-mobile';
+          require RG_APP . '/views/theme/toggle.php';
+        ?>
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <i data-lucide="menu" class="icon-menu" aria-hidden="true"></i>
+          <i data-lucide="x" class="icon-close" aria-hidden="true"></i>
+        </button>
+      </div>
     </nav>
 
     <!-- Mobile Navigation Overlay & Drawer -->
